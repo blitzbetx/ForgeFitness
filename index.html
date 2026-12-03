@@ -218,7 +218,7 @@ details .dc p{margin-bottom:8px}
 .check svg{width:15px;height:15px}
 .pulse{animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(212,255,58,.35)}50%{box-shadow:0 0 0 8px rgba(212,255,58,0)}}
-.fade{animation:fade .3s ease}
+.fade{animation:fade .18s ease-out}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .ex{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
 .setrow{display:grid;grid-template-columns:30px 1fr 1fr 34px;gap:8px;align-items:center;margin-top:6px}
@@ -330,6 +330,61 @@ input,select,textarea{font-size:16px}
 @media (max-width:900px){.card table.wide,.card .tblx{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 body:has(.timerbar.on) .fab,body:has(.setrow) .fab{display:none!important}
 .bignum input{font-size:26px;font-weight:900;text-align:center;padding:12px 6px}
+/* ===== v3 polish: home rings, meal coach, touch feedback ===== */
+.card{box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 1px 2px rgba(0,0,0,.3)}
+.btn,.chip,.frow,.qbtn,.ctab,.iconbtn,.check,.bnav a,.qgrid button,.dpick button,.seg button{transition:transform .12s ease,background .15s,border-color .15s}
+.btn:active,.chip:active,.qbtn:active,.ctab:active,.iconbtn:active,.qgrid button:active,.dpick button:active,.seg button:active{transform:scale(.96)}
+.frow:active{transform:scale(.99)}
+.rings3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;text-align:center}
+.rings3>div{display:flex;flex-direction:column;align-items:center;gap:2px}
+.rings3 .rn{font-size:22px;line-height:1}.rings3 .rn small{font-size:11px;margin-left:1px;opacity:.8}
+.rings3 .rl{font-size:12px;font-weight:800;color:var(--tx);margin-top:6px}
+.trainstrip{display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid var(--line)}
+.trainstrip>span{font-size:22px}
+.macmini{display:flex;flex-direction:column;align-items:flex-end;font-size:11px;font-weight:800;line-height:1.35;flex:none}
+.qrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.qbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;border-radius:14px;background:var(--s3);border:1px solid var(--line2);font-size:12px;font-weight:800;color:var(--tx);text-decoration:none}
+.qbtn b{font-size:18px;line-height:1}
+.qbtn.w{background:var(--waterDim);border-color:rgba(61,184,255,.35);color:var(--water)}
+.coach .ctabs{margin:0 -15px;padding:0 15px 2px;gap:8px}
+.ctab{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:92px;padding:8px 12px;border-radius:14px;background:var(--s2);border:1px solid var(--line2);text-align:left;color:var(--tx2)}
+.ctab b{font-size:13px;color:var(--tx);white-space:nowrap}
+.ctab.on{background:var(--voltDim);border-color:var(--volt)}
+.ctab.on .xs{color:var(--volt)}
+.ctab i{position:absolute;top:6px;right:8px;font-style:normal;font-size:11px;font-weight:900;color:var(--warn)}
+.ctab i.ok{color:var(--volt)}
+.cbars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.cbar .bar{margin-top:5px}
+.foci{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.focus{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:12px;font-size:13px;font-weight:700;color:var(--tx);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.focus b{color:var(--c);font-size:14px}
+.ftag{flex:none;font-size:10px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:6px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.fname{font-weight:700;font-size:14.5px;line-height:1.25}
+.fmeta{display:flex;align-items:center;gap:7px;font-size:12px;margin-top:4px;flex-wrap:wrap}
+.fmac{display:flex;gap:10px;font-size:11.5px;margin-top:3px}
+.cbar .sm{margin-top:1px}
+.addp{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--volt);color:#000;font-size:20px;font-weight:900;margin-left:4px}
+.frow{min-height:56px}.frow>.grow{flex:1 1 auto}.addp{margin-left:auto}
+@media (max-width:900px){
+  .grid{gap:12px}.col{gap:12px}.mt{margin-top:12px}
+  h1.d{font-size:30px}
+  .hero{padding:16px!important}
+  body:has(.rings3) .fab{display:none}
+  .pageh .chip{padding:6px 10px}
+  .cbars{gap:10px}
+  .ftag{min-width:0}
+  .card h3.d{font-size:19px}
+  .fuelhero{flex-direction:column;gap:16px!important;align-items:stretch!important}
+  .fuelhero>.ring{align-self:center;width:150px!important;height:150px!important}
+  .mrings{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px!important;justify-items:center}
+  .mrings .ring{width:72px!important;height:72px!important}
+  .mrings .num{font-size:18px!important}
+  .fkv{min-width:0!important}
+  .fkv .kv{display:grid;grid-template-columns:repeat(2,auto 1fr);gap:4px 10px;font-size:12.5px}
+  .pageh p{display:none}
+  .pageh{align-items:center}
+}
+@media (max-width:380px){.rings3 .rn{font-size:19px}.qbtn{font-size:11px}.ctab{min-width:84px}}
 </style>
 </head>
 <body>
@@ -537,8 +592,9 @@ function render() {
   if (!S.profile && v !== 'profile') v = 'onboard';
   renderNav(v);
   const fn = VIEWS[v] || VIEWS.today;
-  CH = {};
-  $('#view').innerHTML = `<div class="fade">${fn()}</div>`;
+  CH = {}; const changed = render.last !== v; render.last = v; const y = window.scrollY;
+  $('#view').innerHTML = `<div class="${changed ? 'fade' : ''}">${fn()}</div>`;
+  if (!changed) window.scrollTo(0, y);
   mountCharts();
   if (fn.after) fn.after();
 }
@@ -1633,6 +1689,1845 @@ const IDEAS = [
   ['Huel / meal shake', 'b l s', 'ovg', [['Huel Powder v3.0', 100]], 'Nutritionally complete. Useful for busy days or hitting calories on a bulk.'],
 ];
 /* =====================================================================
+   EXTENDED BRAND DATABASE (part 1): breakfast, dairy, eggs, meat, fish,
+   bread & carbs. Same format as FOOD_SERV:
+   name | serving | grams | kcal | protein | carbs | fat | fibre | sodium mg | cat
+   Typical IE/UK/US label values; recipes change, so treat as close estimates.
+   ===================================================================== */
+const FOOD_X = [];
+FOOD_X.push(`Flahavan's Progress Oatlets (dry)|1 serving|40|150|4.4|24|3.2|3.6|0|bfast
+Flahavan's Irish Porridge Oats (dry)|1 serving|40|150|4.4|24|3.2|3.6|0|bfast
+Flahavan's Quick Oats Original sachet|1 sachet (27 g) + 180 ml semi milk|207|190|9.5|25|5|2.5|90|bfast
+Flahavan's Quick Oats Golden Syrup sachet|1 sachet + 180 ml semi milk|213|215|9.6|32|5|2.3|95|bfast
+Flahavan's Organic Jumbo Oats (dry)|1 serving|40|150|4.4|24|3.2|3.6|0|bfast
+Flahavan's Hot Oats Apple & Cinnamon|1 pot|65|245|7|43|4|5|50|bfast
+Quaker Oats (dry)|1 serving|40|150|4.4|24|3.2|3.6|0|bfast
+Quaker Oat So Simple Apple & Blueberry|1 sachet + 180 ml semi milk|215|210|9|33|4|3|100|bfast
+Quaker Oat So Simple Protein|1 sachet + 180 ml semi milk|222|240|16|29|5.5|3|120|bfast
+Quaker Oat So Simple Pot Original|1 pot made up|230|210|8|31|5|3|120|bfast
+Quaker Instant Oatmeal Maple & Brown Sugar (US)|1 packet|43|160|4|32|2.5|3|190|bfast
+Quaker Instant Oatmeal Apples & Cinnamon (US)|1 packet|43|160|3|33|2|3|170|bfast
+Quaker Protein Instant Oatmeal (US)|1 packet|60|230|10|36|4.5|5|220|bfast
+Mornflake Oatbran (dry)|1 serving|40|153|7|20|3.7|6|5|bfast
+Ready Brek Original (made with semi milk)|30 g + 125 ml milk|155|175|8|23|5|2|60|bfast
+Scott's Porage Oats (dry)|1 serving|40|150|4.4|24|3.2|3.6|0|bfast
+Weetabix Chocolate|2 biscuits|44|161|4.6|30|2|4|90|bfast
+Weetabix Crispy Minis Chocolate Chip|1 bowl|40|160|4|29|2.5|3.5|90|bfast
+Weetabix Weetos|1 bowl|30|112|2.5|23|1.2|2.5|60|bfast
+Weetabix Oatibix|2 biscuits|48|183|5.6|29|4|4.5|80|bfast
+Kellogg's Special K Red Berries|1 bowl|30|112|4.2|23|0.4|1.2|130|bfast
+Kellogg's Special K Protein (Original)|1 bowl|30|118|7.5|19|1.2|2|110|bfast
+Kellogg's Bran Flakes|1 bowl|30|108|3|20|0.7|4.5|170|bfast
+Kellogg's Crunchy Nut Clusters|1 bowl|40|186|3.5|27|7|1.6|90|bfast
+Kellogg's Krave Chocolate Hazelnut|1 bowl|30|134|2.4|20|4.8|1|50|bfast
+Kellogg's Coco Pops Rocks|1 bowl|30|117|2|24|1|1|50|bfast
+Kellogg's Raisin Wheats|1 bowl|45|153|4|31|0.8|4|0|bfast
+Kellogg's Fruit Loops (US)|1 cup|29|110|2|25|1|3|135|bfast
+Kellogg's Frosted Flakes (US)|1 cup|39|150|1.5|36|0|1|190|bfast
+Kellogg's Raisin Bran (US)|1 cup|59|190|5|46|1|7|210|bfast
+Kellogg's Pop-Tarts Frosted Strawberry|1 pastry|48|190|2|37|4.5|0.5|170|bfast
+Kellogg's Pop-Tarts Frosted Brown Sugar Cinnamon|1 pastry|50|210|2|35|7|1|190|bfast
+Kellogg's Eggo Homestyle Waffles|2 waffles|70|180|5|28|6|1|380|bfast
+Kellogg's Nutri-Grain bar Strawberry|1 bar|37|130|1.5|25|3|1|110|bfast
+Kellogg's Rice Krispies Squares|1 bar|28|121|1|20|4|0.3|60|sweet
+Nestlé Shreddies Original|1 bowl|40|148|4|29|0.8|4|200|bfast
+Nestlé Frosted Shreddies|1 bowl|40|148|3.6|30|0.6|3.6|130|bfast
+Nestlé Cheerios Oat Crisp|1 bowl|30|117|3|21|1.6|2.6|130|bfast
+Nestlé Golden Nuggets|1 bowl|30|116|1.9|26|0.4|0.9|130|bfast
+Nestlé Cookie Crisp|1 bowl|30|117|2.1|24|1.4|2|60|bfast
+Nestlé Clusters|1 bowl|40|152|4|29|2|4|90|bfast
+Nestlé Cheerios Multigrain|1 bowl|30|114|2.4|22|1.2|2.5|110|bfast
+Nestlé Shredded Wheat Bitesize|1 bowl|40|148|4.8|27|0.9|4.6|0|bfast
+Nestlé Curiously Cinnamon|1 bowl|30|125|1.5|23|3|1.5|110|bfast
+Nestlé Nesquik cereal|1 bowl|30|114|2.3|23|1.3|2.5|50|bfast
+Nestlé Lion cereal|1 bowl|30|120|2|23|2.3|1.6|60|bfast
+Nestlé Gold Oat Crisp|1 bowl|30|117|3|22|1.6|2.4|90|bfast
+Jordan's Country Crisp Strawberry|1 bowl|45|209|3.6|29|8|3.4|10|bfast
+Jordan's Crunchy Oat Granola Raisin & Almond|1 bowl|45|200|4|29|7|3|10|bfast
+Jordan's Super Berry Granola|1 bowl|45|200|3.8|30|7|3.3|10|bfast
+Jordan's Original Muesli|1 bowl|50|175|5|30|3.5|4.5|5|bfast
+Dorset Cereals Simply Delicious Muesli|1 bowl|45|165|4.3|28|3.8|3.7|5|bfast
+Alpen No Added Sugar|1 bowl|45|162|5|28|2.7|3.7|60|bfast
+Lidl Crownfield Muesli|1 bowl|45|163|4.5|28|3|3.5|20|bfast
+Lidl Crownfield Choco Rice|1 bowl|30|117|1.7|25|1.1|1|60|bfast
+Aldi Harvest Morn Fruit & Fibre|1 bowl|40|146|3.2|27|2.4|3.5|90|bfast
+Aldi Harvest Morn Bran Flakes|1 bowl|30|107|3|20|0.7|4.5|180|bfast
+Tesco Bran Flakes|1 bowl|30|107|3|20|0.7|4.5|180|bfast
+Tesco Corn Flakes|1 bowl|30|113|2.2|25|0.3|0.9|200|bfast
+Tesco Wheat Biscuits|2 biscuits|38|136|4.5|26|0.8|3.8|100|bfast
+Brookfarm Macadamia Granola|1 bowl|45|210|4|25|10|4|5|bfast
+Deliciously Ella Granola|1 bowl|45|205|4.4|27|8|3.6|5|bfast
+Bear Alphabites|1 bowl|30|111|2.5|21|1.1|3|10|bfast
+Grape-Nuts (US)|1/2 cup|58|200|6|47|1|7|270|bfast
+Kodiak Power Cakes mix (US)|1/2 cup mix|53|190|14|30|2|5|360|bfast
+Kodiak Frontier Oat Cup|1 cup|60|240|12|39|4|4|180|bfast
+Kodiak Protein Waffles (frozen)|2 waffles|76|200|12|26|6|3|380|bfast
+Eggo Protein Waffles|2 waffles|70|190|10|24|6|3|400|bfast
+Aunt Jemima / Pearl Milling pancakes (frozen)|3 pancakes|105|210|4|38|4|1|510|bfast
+Belvita Breakfast Biscuits Original|1 pack (4)|45|204|3.6|31|6.8|3.2|170|bfast
+Belvita Soft Bakes Choc Chip|1 bar|50|200|3.5|33|6|2.7|140|bfast
+Belvita Duo Crunch Milk|1 pack|50.6|230|4|35|8|2|160|bfast
+McVitie's Hobnobs Oat Bar|1 bar|30|130|1.8|19|5.4|1.4|60|bfast
+Nature Valley Crunchy Oats & Honey|2 bars|42|190|3|29|7|2|170|bfast
+Nature Valley Protein Peanut & Chocolate|1 bar|40|192|10|13|11|4|130|bar
+Nature Valley Sweet & Salty Peanut|1 bar|35|170|4|19|8|1|150|bar
+Pancake (homemade, plain)|1 medium (15 cm)|77|175|5|22|7|0.7|330|bfast
+Scotch pancakes (Genesis / Tesco)|2 pancakes|60|160|3.6|28|3.6|0.8|220|bfast
+Pancakes, Brennans|2 pancakes|70|180|4|33|3|1|220|bfast
+French toast (2 slices)|2 slices|130|300|11|35|13|1.5|450|bfast
+Waffle (Belgian)|1 waffle|75|290|6|34|14|1|300|bfast
+Hash brown (frozen, oven baked)|2 pieces|80|170|2|20|9|2|360|bfast
+Full Irish breakfast (2 sausages, 2 rashers, egg, pudding, beans, toast)|1 plate|500|1050|52|60|65|8|2900|bfast
+Full English breakfast|1 plate|480|900|45|55|55|8|2600|bfast
+Breakfast roll (Irish deli: 2 sausage, 2 rasher, pudding, egg)|1 roll|330|860|38|72|46|3|2400|bfast
+Breakfast bap (sausage & egg)|1 bap|210|520|23|45|27|2|1300|bfast
+Breakfast burrito (egg, cheese, potato, sausage)|1 burrito|260|560|24|50|28|3|1200|bfast
+Avocado toast (sourdough, 1/2 avocado)|1 slice|160|300|7|30|17|7|370|bfast
+Shakshuka (2 eggs)|1 portion|300|290|17|17|17|4|680|bfast
+Smoked salmon & scrambled eggs on toast|1 plate|260|480|35|28|24|2|1300|bfast
+Eggs Benedict|1 portion (2 halves)|280|640|28|34|42|2|1500|bfast
+Acai bowl|1 bowl|340|430|6|76|12|10|50|bfast
+Chia pudding (milk, chia, honey)|1 pot|200|260|9|26|13|9|70|bfast
+Yogurt parfait (granola, berries)|1 cup|250|290|11|45|8|4|90|bfast
+Crêpe with Nutella|1 crepe|110|340|7|43|15|2|170|bfast
+Cinnamon roll|1 roll|90|340|5|50|13|1.5|300|bfast
+Blueberry muffin (coffee shop)|1 muffin|130|480|6|63|22|1.5|380|bfast
+Danish pastry|1 pastry|90|350|5|40|19|1|260|bfast
+Scone, fruit|1 scone|70|245|5|38|8|1.6|380|bfast
+Scone with butter & jam|1 scone|100|380|5.5|52|16|1.6|420|bfast
+Brioche bun (St Pierre)|1 bun|50|180|4.5|26|6|1|180|bfast
+Brioche Pasquier pain au lait|1 roll|35|130|3|17|5|0.8|90|bfast
+Bagel, cinnamon & raisin (New York Bakery)|1 bagel|85|231|8|46|1.5|3|330|bfast
+Bagel, everything|1 bagel|105|290|11|56|2|2|500|bfast
+Thomas' English muffin|1 muffin|57|130|5|26|1|1|210|bfast
+Warburtons Crumpets|1 crumpet|55|98|3.1|19|0.6|1.5|330|bfast
+Warburtons Pancakes|1 pancake|35|87|2|16|1.6|0.4|90|bfast
+Warburtons Fruity Teacake|1 teacake|71|200|6|38|2.5|2|240|bfast
+Granny's / Irish soda farl|1 farl|90|210|6|42|2|2.5|450|bfast
+Potato farl / potato bread|1 farl|60|105|2|19|2|1.5|280|bfast
+Black pudding (Clonakilty)|2 slices|60|150|5|10|10|0.8|420|bfast
+White pudding (Clonakilty)|2 slices|60|180|4.5|12|12|0.8|450|bfast
+Denny Gold Medal sausages|2 sausages|76|210|9|6|17|0.6|660|bfast
+Denny Lean Sausages|2 sausages|76|120|11|5|6|0.6|600|bfast
+Denny Rashers (back)|2 rashers (grilled)|50|110|10|0.5|7.5|0|820|bfast
+Denny Turkey Rashers|2 rashers|40|55|9|1|1.5|0|500|bfast
+Galtee Rashers (grilled)|2 rashers|50|115|10|0.5|8|0|850|bfast
+Galtee Cocktail Sausages|5 sausages|50|140|6|4|11|0.3|420|bfast
+Superquinn sausages|2 sausages|76|190|9|7|14|0.6|680|bfast
+Hick's sausages|2 sausages|80|210|9|6|17|0.5|640|bfast
+Richmond Thick Sausages (grilled)|2 sausages|76|190|8|10|13|0.8|820|bfast
+Richmond Meat Free Sausages|2 sausages|76|140|9|9|7|3|560|bfast
+Heck 97% Pork Sausages|2 sausages|76|150|12|2|10|0.5|640|bfast
+Heck Chicken Italia Sausages|2 sausages|60|75|10|3|2.4|0.4|480|bfast
+Cumberland sausages (Tesco Finest)|2 sausages|90|260|14|5|20|0.5|760|bfast
+Linda McCartney Vegetarian Sausages|2 sausages|84|190|14|8|11|3|640|bfast
+Quorn Sausages|2 sausages|84|150|11|9|7|4|600|bfast
+Jimmy Dean Pork Sausage Patties|2 patties|57|190|8|1|17|0|420|bfast
+Johnsonville Original Breakfast Links|3 links|56|190|9|1|17|0|430|bfast
+Jimmy Dean Delights Turkey Sausage Egg White Muffin|1 sandwich|136|260|17|29|8|3|720|bfast
+Oscar Mayer Bacon (cooked)|3 slices|16|90|6|0|7|0|370|bfast
+Smoked streaky bacon (grilled)|3 rashers|30|110|7.5|0|9|0|540|bfast
+Unsmoked back bacon medallions|3 medallions|60|85|14|0.5|3|0|900|bfast
+Baked beans (Batchelors)|1/2 tin|210|200|10|33|1|9|1000|bfast
+Batchelors Beans Reduced Sugar & Salt|1/2 tin|210|160|9.5|25|0.8|10|630|bfast
+Heinz Beanz No Added Sugar|1/2 tin|207|145|9.5|22|0.4|9|600|bfast
+Heinz Beanz with Pork Sausages|1/2 tin|200|200|10|22|7.5|5|980|bfast
+Bush's Best Original Baked Beans (US)|1/2 cup|130|140|6|29|0.5|5|550|bfast
+Batchelors Bigga Marrowfat Peas|1/2 tin|150|130|9|20|0.8|7|380|veg`);
+FOOD_X.push(`Avonmore Fresh Milk (whole)|1 glass|250|160|8.5|12|8.8|0|100|dairy
+Avonmore Super Milk|1 glass|250|143|9.5|13|6|0|110|dairy
+Avonmore Light Super Milk|1 glass|250|105|9.5|13|1.5|0|110|dairy
+Avonmore Protein Milk Chocolate|1 bottle|500|270|25|29|5|0.5|280|bar
+Avonmore Protein Milk Vanilla|1 bottle|500|265|25|29|5|0|280|bar
+Avonmore Slimline Milk|1 glass|250|88|8.8|12.5|0.3|0|110|dairy
+Avonmore Cream (single)|2 tbsp|30|59|0.8|1.1|5.7|0|10|dairy
+Dawn Fresh Milk (whole)|1 glass|250|160|8.5|12|8.8|0|100|dairy
+Glenisk Organic Whole Milk|1 glass|250|165|8.5|12|9.3|0|100|dairy
+Arla Lactofree Semi Skimmed|1 glass|250|105|9|7|4|0|100|dairy
+Arla Lactofree Whole|1 glass|250|140|8.5|7|8.8|0|100|dairy
+Arla Protein Milk Drink Strawberry|1 bottle|479|270|25|33|3|0|290|bar
+Arla Protein Pudding Chocolate|1 pot|200|152|20|13|2|0.8|160|dairy
+Arla Protein Yogurt Natural|1 pot|200|140|20|8|3|0|100|dairy
+Arla Protein Yogurt Strawberry|1 pot|200|142|20|11|2|0|100|dairy
+Arla Protein Quark Vanilla|1 pot|200|130|20|11|0.4|0|90|dairy
+Arla Skyr Icelandic Style Natural|1 pot|150|95|16|6|0.3|0|60|dairy
+Arla Skyr Vanilla|1 pot|150|116|15|11|0.3|0|60|dairy
+Arla Big Milk|1 glass|250|165|8.5|12|9|0|110|dairy
+Cravendale Semi Skimmed|1 glass|250|125|9|12|4.5|0|110|dairy
+Cravendale Whole|1 glass|250|160|8.5|12|9|0|110|dairy
+Fairlife 2% Ultra-Filtered Milk|1 cup|240|120|13|6|4.5|0|125|dairy
+Fairlife Fat Free Ultra-Filtered Milk|1 cup|240|80|13|6|0|0|125|dairy
+Fairlife Chocolate 2% Ultra-Filtered|1 cup|240|140|13|13|4.5|0|210|dairy
+Horizon Organic Whole Milk|1 cup|240|150|8|12|8|0|125|dairy
+Alpro Soya Original|1 glass|250|98|7.5|6.3|4.5|1.3|90|dairy
+Alpro Soya No Sugars|1 glass|250|98|8|0.6|4.5|1.5|100|dairy
+Alpro Oat Original|1 glass|250|110|0.8|17|3.8|3.5|100|dairy
+Alpro Oat No Sugars|1 glass|250|100|0.5|15|4|2.5|90|dairy
+Alpro Almond Original|1 glass|250|60|1|6.5|2.8|0.8|170|dairy
+Alpro Almond No Sugars|1 glass|250|33|1|0|2.8|0.8|170|dairy
+Alpro Coconut Original|1 glass|250|50|0.3|6.8|2.3|0.3|190|dairy
+Alpro Barista Oat|1 latte serving|200|118|1|13|6|1.6|180|dairy
+Alpro Protein Soya Drink|1 glass|250|130|12.5|4|6.3|1.3|200|dairy
+Alpro Plain No Sugars yogurt|1 serving|150|75|6.3|0.5|5|1.7|50|dairy
+Alpro Greek Style Plain|1 serving|150|120|7.5|5|7.5|2|60|dairy
+Alpro High Protein Plain (soya)|1 pot|150|96|9|4.8|4.3|1.5|60|dairy
+Alpro Chocolate Dessert|1 pot|125|98|3.8|16|2.3|1.3|80|sweet
+Oatly Oat Drink Semi|1 glass|250|115|2.5|17|3.8|2|200|dairy
+Oatly Barista Edition|1 latte serving|200|118|2|13|6|1.6|200|dairy
+Oatly Whole|1 glass|250|150|2.5|17|7.5|2|200|dairy
+Oatly Skinny|1 glass|250|80|2.5|10|2.3|2|180|dairy
+Oatly Chocolate Oat Drink|1 glass|250|150|3|25|3.8|2|200|dairy
+Rude Health Almond Drink|1 glass|250|55|1.8|4|3.5|0.5|120|dairy
+Silk Unsweetened Almondmilk (US)|1 cup|240|30|1|1|2.5|0|170|dairy
+Silk Protein Almond Cashew (US)|1 cup|240|130|10|5|8|1|200|dairy
+Califia Farms Unsweetened Almond|1 cup|240|35|1|1|3|1|180|dairy
+Rice milk (Rice Dream)|1 glass|250|118|0.3|24|2.5|0|90|dairy
+Goat's milk (whole)|1 glass|250|170|8|11|10|0|100|dairy
+Müller Corner Strawberry|1 pot|124|141|4.8|20|4.4|0.3|80|dairy
+Müller Corner Vanilla Chocolate Balls|1 pot|124|178|5|25|6.4|0.4|90|dairy
+Müller Corner Banana Chocolate Flakes|1 pot|124|168|4.7|24|5.6|0.3|80|dairy
+Müller Corner Blueberry|1 pot|124|141|4.8|20|4.4|0.4|80|dairy
+Müller Corner Toffee Hoops|1 pot|124|170|4.8|24|6|0.3|90|dairy
+Müller Light Strawberry|1 pot|160|83|6.9|13|0.2|0.3|80|dairy
+Müller Light Vanilla|1 pot|160|83|7|13|0.2|0.3|80|dairy
+Müller Light Cherry|1 pot|160|83|6.9|13|0.2|0.3|80|dairy
+Müller Light Greek Style Lemon|1 pot|120|65|5.4|9.6|0.2|0.3|60|dairy
+Müller Rice Original|1 pot|170|165|5.3|28|3.6|0.3|85|dairy
+Müller Rice Strawberry|1 pot|170|180|5.1|31|3.6|0.3|85|dairy
+Müller Bliss Raspberry|1 pot|110|82|7.4|11|0.4|0.3|50|dairy
+Müllerlight Mullerlight Protein Vanilla (Pro)|1 pot|200|140|20|12|1|0.2|110|dairy
+Müller Crunch Corner Chocolate|1 pot|135|190|5|25|7.5|0.6|90|dairy
+Danone Activia Natural|1 pot|120|87|5.2|6|4.6|0|70|dairy
+Danone Activia 0% Strawberry|1 pot|115|58|5|8|0.1|0.5|60|dairy
+Danone Actimel Original|1 bottle|100|72|2.7|11|1.5|0|40|dairy
+Danone Actimel 0% Sugar|1 bottle|100|30|2.8|3.8|0.1|0|40|dairy
+Danone Light & Free Greek Style Strawberry|1 pot|115|55|5.8|7|0.1|0.3|60|dairy
+Danone Danio High Protein|1 pot|150|120|15|10|1.5|0|80|dairy
+Danone YoPRO Vanilla|1 pot|160|91|15|5.6|0.3|0|70|dairy
+Danone YoPRO Strawberry drink|1 bottle|300|192|25|19|1.5|0|170|bar
+Danone YoPRO Chocolate drink|1 bottle|250|155|20|14|1.5|0.5|150|bar
+Yoplait Petits Filous Strawberry|1 pot|47|42|3|5.4|1|0|20|dairy
+Yoplait Frubes|1 tube|37|36|1.8|5.2|0.6|0|20|dairy
+Yoplait Original Strawberry (US)|1 cup|170|150|5|26|2|0|85|dairy
+Yoplait Light (US)|1 cup|170|90|5|16|0|0|85|dairy
+Yeo Valley Organic Natural|1 serving|150|120|6.9|8.4|6.3|0|80|dairy
+Yeo Valley 0% Fat Natural|1 serving|150|72|8.6|9.3|0.2|0|90|dairy
+Yeo Valley Greek Style Honey|1 serving|150|200|6|19|11|0|80|dairy
+Yeo Valley Vanilla|1 pot|110|120|4.7|15|4.4|0|60|dairy
+Yeo Valley Kefir Natural|1 glass|250|143|8.8|10|7.3|0|110|dairy
+Biotiful Kefir Original|1 glass|250|143|8.3|11|7.5|0|110|dairy
+Biotiful Kefir Protein Strawberry|1 bottle|300|189|23|17|3|0|150|bar
+Glenisk Organic Greek Style Natural|1 serving|150|165|6.5|6.8|12.5|0|70|dairy
+Glenisk Organic 0% Greek Style|1 serving|150|86|13.5|6|0.2|0|70|dairy
+Glenisk High Protein Strawberry|1 pot|150|105|15|9|1|0|70|dairy
+Glenisk Kids Strawberry Pot|1 pot|100|90|3.5|12|3|0|40|dairy
+Killowen Natural Yogurt|1 serving|150|113|7|8|6|0|70|dairy
+Killowen Greek Style 0%|1 serving|150|90|14|6|0.3|0|70|dairy
+Mossfield Organic Yogurt|1 serving|150|110|5.5|8|6|0|70|dairy
+Onken Natural Set|1 serving|150|99|7.1|7.4|4.5|0|90|dairy
+Onken Fat Free Natural|1 serving|150|70|7.8|9|0.2|0|90|dairy
+Lidl Milbona High Protein Pudding Chocolate|1 pot|200|152|20|12|2.4|1|120|dairy
+Lidl Milbona Skyr Natural|1 pot|150|95|16|6|0.3|0|60|dairy
+Lidl Milbona Greek Style 0%|1 serving|150|86|14|6|0.3|0|60|dairy
+Lidl Milbona Quark|1 serving|125|83|15|5|0.3|0|50|dairy
+Aldi Brooklea Protein Yogurt Strawberry|1 pot|200|144|20|12|1|0|100|dairy
+Aldi Brooklea Light Yogurt|1 pot|175|86|7.4|13|0.2|0.5|90|dairy
+Aldi Brooklea Skyr|1 pot|150|95|16|6|0.3|0|60|dairy
+Tesco Greek Style Natural Yogurt|1 serving|150|165|6.8|7.4|12|0|70|dairy
+Tesco 0% Fat Greek Style Yogurt|1 serving|150|86|14|5.4|0.3|0|70|dairy
+Tesco Protein Yogurt Vanilla|1 pot|200|150|20|13|1.4|0|100|dairy
+Chobani Greek Plain Nonfat (US)|1 cup|170|90|16|6|0|0|60|dairy
+Chobani Greek Strawberry on the bottom|1 cup|150|110|11|15|0|0|50|dairy
+Chobani Complete Vanilla|1 cup|150|120|15|8|2|3|75|dairy
+Chobani Flip Cookie Dough|1 cup|128|190|9|21|7|0|85|dairy
+Oikos Pro Plain (US)|1 cup|150|110|20|7|0|0|90|dairy
+Oikos Triple Zero Vanilla (US)|1 cup|150|90|15|7|0|0|60|dairy
+Siggi's Icelandic Skyr Vanilla|1 cup|150|110|15|9|0|0|60|dairy
+Two Good Greek Yogurt Vanilla|1 cup|150|80|12|3|2|0|90|dairy
+Light + Fit Greek Vanilla (US)|1 cup|150|80|12|8|0|0|55|dairy
+Kite Hill Greek Style Plain (almond)|1 cup|150|150|17|5|7|1|30|dairy
+Ehrmann High Protein Pudding Chocolate|1 pot|200|170|20|15|3|1|130|dairy
+Ehrmann High Protein Yogurt Blueberry|1 pot|200|130|20|9|1.4|0|110|dairy
+Ehrmann High Protein Drink Vanilla|1 bottle|250|150|25|11|0.8|0|170|bar
+Lindahls Kvarg Vanilla|1 pot|150|87|16|5|0.3|0|50|dairy
+Lindahls Pro+ Raspberry|1 pot|150|90|16|5.6|0.3|0|50|dairy
+Liberté Classique Plain|1 cup|175|150|8|10|8|0|90|dairy
+Gü Hot Chocolate Pud|1 pot|100|380|5|42|21|1.6|130|sweet
+Ambrosia Devon Custard|1/2 pot|200|196|5.8|32|5.8|0|100|sweet
+Ambrosia Creamed Rice|1/2 pot|200|176|6.4|30|3.2|0|100|sweet
+Cheesecake, New York|1 slice|125|450|8|35|31|0.5|360|sweet
+Rice pudding (homemade)|1 bowl|200|230|7|38|5|0|100|sweet
+Cottage cheese, Glenisk|1 serving|100|98|11|3.4|4.5|0|380|dairy
+Cottage cheese, Longley Farm|1 serving|100|102|11.4|2.4|5|0|400|dairy
+Cottage cheese, Good Culture 2%|1/2 cup|113|90|14|3|2.5|0|340|dairy
+Cottage cheese, Daisy 4%|1/2 cup|113|110|13|4|5|0|420|dairy
+Cottage cheese, Tesco Reduced Fat|1 serving|100|72|10|3.5|1.5|0|350|dairy
+Ricotta (Galbani)|1 serving|50|65|4.5|1.5|4.5|0|50|dairy
+Mascarpone|1 tbsp|30|125|1.5|1.5|13|0|10|dairy
+Mozzarella (Galbani ball)|1/2 ball|62|155|11|0.6|12|0|100|dairy
+Mozzarella light (Galbani)|1/2 ball|62|103|11|0.6|6|0|100|dairy
+Mozzarella, grated (pizza)|1 handful|30|90|7|0.3|6.5|0|180|dairy
+Cathedral City Mature Cheddar|1 slice|30|125|7.6|0|10.5|0|180|dairy
+Cathedral City Lighter Mature|1 slice|30|94|8.4|0|6.6|0|200|dairy
+Pilgrims Choice Extra Mature|1 slice|30|124|7.6|0|10.4|0|180|dairy
+Pilgrims Choice Lighter|1 slice|30|94|8.4|0|6.6|0|210|dairy
+Kerrygold Dubliner|1 slice|30|120|7.9|0.2|9.8|0|180|dairy
+Kerrygold Reduced Fat Cheddar|1 slice|30|94|8.5|0|6.6|0|200|dairy
+Kerrygold Butter|1 tsp (5 g)|5|37|0|0|4.1|0|30|fat
+Kerrygold Softer Butter|1 tsp|5|36|0|0|4|0|30|fat
+Kerrygold Light Butter|1 tsp|5|26|0|0|2.9|0|30|fat
+Charleville Red Cheddar|1 slice|30|125|7.5|0|10.5|0|180|dairy
+Charleville Lighter Cheddar|1 slice|30|94|8.4|0|6.6|0|200|dairy
+Charleville Cheese Strings|1 string|21|69|5|0|5.4|0|130|dairy
+Galtee's Cheddar slices|1 slice|20|80|5|0.2|6.6|0|130|dairy
+Low Low Cheese spread|1 portion|17.5|33|2.5|1.6|1.8|0|200|dairy
+Easi Singles|1 slice|20|52|2.6|1.6|3.9|0|260|dairy
+Kraft Singles (US)|1 slice|19|60|3|1|4.5|0|230|dairy
+Laughing Cow Light|1 triangle|16|23|2.5|1|1|0|130|dairy
+Laughing Cow Original|1 triangle|16|40|1.8|1|3.2|0|130|dairy
+Babybel Original|1 cheese|20|61|4.5|0|4.8|0|130|dairy
+Philadelphia Original|1 tbsp|30|70|1.6|1.3|6.6|0|90|dairy
+Philadelphia Lightest|1 tbsp|30|40|2.4|1.7|2.6|0|110|dairy
+Philadelphia with Cadbury|1 tbsp|30|90|1.7|10|4.7|0.3|40|sweet
+Boursin Garlic & Herbs|1 serving|30|120|2|1.5|12|0|180|dairy
+Brie (President)|1 portion|30|101|6|0.1|8.4|0|190|dairy
+Camembert|1 portion|30|90|6|0|7.2|0|240|dairy
+Feta (Apetina)|1 portion|30|82|5|0.5|6.8|0|330|dairy
+Feta, light|1 portion|30|55|6.5|0.5|3|0|330|dairy
+Halloumi, light|1 portion|80|200|21|1.5|12|0|1000|dairy
+Goat's cheese (soft)|1 portion|30|90|6|0.3|7|0|180|dairy
+Gouda|1 slice|30|107|7.5|0|8.3|0|250|dairy
+Edam|1 slice|30|99|7.8|0|7.5|0|300|dairy
+Emmental / Swiss|1 slice|30|114|8.5|0|8.9|0|60|dairy
+Parmigiano Reggiano|1 portion|20|80|6.6|0|5.8|0|130|dairy
+Stilton / blue cheese|1 portion|30|123|7|0|10.5|0|300|dairy
+Monterey Jack|1 slice|28|110|7|0|9|0|170|dairy
+Pepper Jack (Sargento)|1 slice|21|80|5|0|6|0|140|dairy
+Provolone|1 slice|28|98|7|0.6|7.5|0|250|dairy
+Vegan cheese (Violife)|1 slice|20|60|0|4|5|0|150|dairy
+Paneer|1 portion|100|290|19|3|22|0|20|dairy
+Butter, salted|1 tsp|5|37|0|0|4.1|0|30|fat
+Dairygold|1 tsp|5|31|0|0|3.4|0|30|fat
+Dairygold Light|1 tsp|5|23|0|0|2.6|0|30|fat
+Flora Original|1 tsp|5|30|0|0|3.3|0|30|fat
+Flora Light|1 tsp|5|18|0|0|1.9|0|30|fat
+Lurpak Spreadable|1 tsp|5|36|0|0|4|0|30|fat
+Lurpak Lighter|1 tsp|5|27|0|0|3|0|30|fat
+I Can't Believe It's Not Butter|1 tsp|5|29|0|0|3.2|0|30|fat
+Clover|1 tsp|5|31|0|0|3.4|0|30|fat
+Pure Dairy Free spread|1 tsp|5|31|0|0|3.5|0|30|fat
+Ghee|1 tsp|5|45|0|0|5|0|0|fat
+Double cream|1 tbsp|15|70|0.2|0.4|7.6|0|5|dairy
+Whipped cream (aerosol)|2 tbsp|10|30|0.2|1|2.8|0|5|dairy
+Crème fraîche|1 tbsp|30|90|0.8|1|9|0|10|dairy
+Crème fraîche, half fat|1 tbsp|30|50|0.9|1.6|4.5|0|10|dairy
+Sour cream|1 tbsp|30|60|0.9|1.4|5.8|0|10|dairy
+Coffee creamer (Coffee-mate)|1 tbsp|15|35|0|5|1.5|0|5|dairy
+Egg, medium (raw)|1 egg|50|66|6.3|0|4.6|0|65|dairy
+Egg, fried in oil|1 egg|60|105|7.6|0|8.6|0|80|dairy
+Egg, scrambled with milk & butter|2 eggs|140|240|15|2|19|0|300|dairy
+Egg white (liquid, carton)|100 ml|100|48|11|0.3|0.2|0|170|dairy
+Two Chicks Liquid Egg White|1 serving (100 ml)|100|47|11|0|0|0|170|dairy
+Egg Beaters (US)|1/4 cup|61|25|5|1|0|0|115|dairy
+Duck egg|1 egg|70|130|9|1|10|0|100|dairy
+Hard-boiled eggs (Eggland's Best, 2)|2 eggs|100|140|12|0|9|0|130|dairy`);
+FOOD_X.push(`Chicken breast fillet, raw|1 fillet|150|158|36|0|1.7|0|90|prot
+Chicken thigh, skinless (cooked)|2 thighs|150|270|37|0|13|0|150|prot
+Chicken thigh, skin on (roasted)|2 thighs|150|345|35|0|22|0|150|prot
+Chicken drumstick (roasted, skin)|2 drumsticks|140|300|33|0|18|0|170|prot
+Chicken wings (roasted)|6 wings|150|400|36|0|28|0|260|prot
+Roast chicken (whole bird, mixed meat)|1 portion|150|285|38|0|15|0|120|prot
+Rotisserie chicken (supermarket, leg)|1 leg|180|380|46|0|22|0|700|prot
+Chicken mini fillets (Manor Farm)|5 fillets|125|135|30|0|1.4|0|80|prot
+Chicken tikka pieces (Tesco)|1 pack|120|170|30|3|4|0.5|700|prot
+Chicken breast pieces (Musclefood)|1 serving|150|165|35|0|2.4|0|100|prot
+Chicken breast slices (Denny Cooked)|1 pack|100|105|23|0.8|1.2|0|700|prot
+Denny Wafer Thin Ham|4 slices|40|42|7|0.5|1.4|0|440|prot
+Denny Hand Made Ham|2 slices|50|60|10|0.5|1.8|0|560|prot
+Denny Chicken Fillets (sliced)|1 pack|90|100|21|1|1.5|0|600|prot
+Brady Family Ham|2 slices|50|60|10|0.8|1.8|0|560|prot
+Brady Family Roast Chicken Breast|2 slices|50|55|11|0.5|1|0|420|prot
+Oscar Mayer Deli Fresh Turkey|6 slices|56|50|10|1|1|0|570|prot
+Oscar Mayer Deli Fresh Ham|6 slices|56|50|9|2|1|0|650|prot
+Hillshire Farm Ultra Thin Chicken|6 slices|56|50|9|2|1|0|530|prot
+Boar's Head Ovengold Turkey|2 oz|56|60|13|0|1|0|360|prot
+Boar's Head Black Forest Ham|2 oz|56|60|10|1|1.5|0|500|prot
+Turkey breast slices (wafer thin)|4 slices|40|40|8|0.5|0.5|0|330|prot
+Turkey breast steak (raw)|1 steak|150|160|36|0|1.5|0|90|prot
+Turkey mince (7% fat)|1 portion (raw)|125|185|25|0|9|0|90|prot
+Roast turkey (Christmas, mixed meat)|1 portion|150|255|42|0|9|0|100|prot
+Lean beef mince 5% (Tesco, raw)|1 portion|125|156|25.5|0|5.8|0|90|prot
+Beef mince 10% (raw)|1 portion|125|219|25|0|13|0|90|prot
+Beef mince 20% (raw)|1 portion|125|316|22|0|25|0|90|prot
+Irish Angus steak mince (Aldi, raw)|1 portion|125|200|25|0|11|0|90|prot
+Sirloin steak (cooked)|1 steak|200|380|56|0|17|0|120|prot
+Ribeye steak (cooked)|1 steak|250|675|62|0|47|0|150|prot
+Fillet steak (cooked)|1 steak|170|330|50|0|14|0|100|prot
+Flat iron steak (cooked)|1 steak|200|380|50|0|20|0|120|prot
+Beef burger patty, 5% (Musclefood)|1 burger|114|160|24|1|6.5|0|200|prot
+Beef burger, quarter pounder (Birds Eye)|1 burger|114|300|18|4|24|0.5|500|prot
+Beef burger, Irish (Supervalu)|1 burger|113|290|19|3|23|0.5|450|prot
+Beef stir-fry strips (raw)|1 portion|125|150|27|0|4.5|0|80|prot
+Roast beef (sliced)|3 slices|75|110|21|0|2.6|0|50|prot
+Corned beef (Princes)|2 slices|60|130|15|0.6|7.5|0|500|prot
+Beef stew (homemade)|1 bowl|350|330|28|25|12|4|700|ready
+Lamb chop (grilled)|2 chops|140|420|35|0|31|0|100|prot
+Lamb leg (roasted)|1 portion|120|240|35|0|11|0|80|prot
+Lamb mince (raw)|1 portion|125|300|21|0|24|0|90|prot
+Lamb shank (cooked)|1 shank|300|600|60|0|40|0|300|prot
+Pork chop (grilled, lean)|1 chop|150|270|42|0|11|0|100|prot
+Pork loin steaks (raw)|1 steak|125|160|28|0|5|0|80|prot
+Pork belly slices (roasted)|1 portion|100|520|21|0|48|0|80|prot
+Pulled pork (BBQ)|1 portion|150|300|26|15|15|0.5|800|prot
+Gammon steak (grilled)|1 steak|150|240|38|0|9|0|2100|prot
+Ham hock / bacon joint (boiled)|1 portion|125|260|30|0|15|0|1800|prot
+Venison steak|1 steak|150|200|39|0|3.6|0|80|prot
+Duck breast (skin removed)|1 breast|150|210|36|0|7|0|150|prot
+Chorizo (sliced)|5 slices|25|105|6|0.5|9|0|330|prot
+Pepperoni|10 slices|20|100|4.5|0.5|9|0|350|prot
+Salami (Milano)|5 slices|25|100|6|0.3|8.5|0|420|prot
+Prosciutto / Parma ham|3 slices|30|70|8|0|4.3|0|600|prot
+Hot dog / frankfurter|1 frank|45|130|5|1|12|0|450|prot
+Hebrew National Beef Frank|1 frank|49|150|6|1|14|0|430|prot
+Ball Park Beef Frank|1 frank|57|180|6|3|16|0|520|prot
+Jack Link's Original Beef Jerky|1 bag|25|80|11|6|1|0|500|prot
+Jack Link's Teriyaki Beef Jerky|1 bag|25|80|11|7|1|0|490|prot
+Peperami Original|1 stick|22|111|5|0.5|10|0|330|prot
+Peperami Chicken|1 stick|22|60|7|1|3|0|330|prot
+Biltong (Meatsnacks)|1 bag|35|91|19|1|1.5|0|600|prot
+Chomps Beef Stick|1 stick|32|90|10|0|5|0|330|prot
+Duke's Beef Sausage Sticks|1 stick|28|110|5|1|9|0|360|prot
+Salmon fillet, raw (Atlantic)|1 fillet|125|255|25|0|17|0|60|prot
+Salmon darnes (Aldi, frozen)|1 fillet|125|250|25|0|16|0|80|prot
+Hot smoked salmon flakes|1 pack|100|200|23|0|12|0|900|prot
+Smoked salmon, Irish (Burren)|1 pack|100|180|24|0|9|0|1200|prot
+Salmon, canned (John West red)|1/2 tin|105|160|22|0|8|0|400|prot
+Tuna steak (seared)|1 steak|150|200|44|0|2|0|70|prot
+John West Tuna Chunks in Brine|1 tin drained|112|120|28|0|1|0|360|prot
+John West Tuna in Sunflower Oil|1 tin drained|112|210|28|0|11|0|360|prot
+John West Light Lunch Mexican|1 pot|220|240|15|25|8|5|900|ready
+John West Infusions Tuna Lemon|1 pouch|80|90|17|1|2|0|400|prot
+John West Sardines in Tomato Sauce|1 tin|120|190|20|2|11|0|500|prot
+John West Mackerel in Olive Oil|1 tin|125|330|23|0|26|0|500|prot
+Princes Tuna Steak in Spring Water|1 tin drained|112|124|28|0|1|0|360|prot
+StarKist Chunk Light Tuna (US)|1 can drained|113|120|26|0|1|0|360|prot
+StarKist Tuna Creations Lemon Pepper|1 pouch|74|70|15|0|1|0|330|prot
+Bumble Bee Solid White Albacore|1 can drained|113|160|30|0|4|0|440|prot
+Wild Planet Skipjack Tuna|1 can|142|210|33|0|8|0|250|prot
+Mackerel, smoked fillet|1 fillet|100|300|19|0|25|0|800|prot
+Mackerel, grilled|1 fillet|100|240|22|0|17|0|80|prot
+Kippers|1 kipper|130|330|25|0|25|0|900|prot
+Sea bass fillet (baked)|1 fillet|100|125|24|0|3|0|80|prot
+Hake fillet (baked)|1 fillet|150|140|30|0|2|0|150|prot
+Haddock fillet (baked)|1 fillet|150|140|32|0|0.8|0|200|prot
+Haddock, smoked (poached)|1 fillet|150|150|33|0|1|0|1300|prot
+Plaice fillet (grilled)|1 fillet|130|125|25|0|2.4|0|150|prot
+Tilapia fillet (baked)|1 fillet|120|155|31|0|2.8|0|60|prot
+Basa / pangasius fillet|1 fillet|150|135|24|0|4|0|100|prot
+Trout fillet (baked)|1 fillet|120|200|28|0|9|0|60|prot
+Scallops (seared)|6 scallops|100|110|20|3|1|0|300|prot
+Mussels (cooked)|1 portion (meat)|100|105|17|3.5|2.5|0|300|prot
+Squid / calamari (grilled)|1 portion|100|90|17|3|1.4|0|40|prot
+Crab meat (white)|1 tin|120|100|22|0|1|0|500|prot
+Lobster (cooked)|1/2 lobster|150|135|29|0|1|0|700|prot
+Birds Eye Fish Fingers (cod)|4 fingers|112|230|13|20|10|1|420|prot
+Birds Eye Chicken Dippers|5 dippers|86|205|11|12|12|0.6|480|prot
+Birds Eye Inspirations Lemon & Herb Cod|1 fillet|135|200|20|11|8|0.5|550|prot
+Young's Chip Shop Battered Fish|1 fillet|135|300|16|20|17|1|500|prot
+Gorton's Beer Battered Fillets|2 fillets|102|250|10|21|13|1|500|prot
+Breaded scampi (Whitby)|1 portion|125|290|12|31|13|1.5|700|prot
+Fish cake (Birds Eye salmon)|1 cake|90|190|9|17|9|1|450|prot
+Chicken Kiev (Birds Eye)|1 kiev|125|320|15|17|21|1|560|prot
+Breaded chicken goujons (Tesco)|1 portion|100|240|17|17|12|1|480|prot
+Southern fried chicken strips (frozen)|1 portion|100|250|18|17|12|1|560|prot
+Tyson Grilled & Ready Chicken Strips|3 oz|84|110|19|1|3|0|520|prot
+Tyson Crispy Chicken Strips|2 pieces|84|210|13|14|11|1|510|prot
+Perdue Simply Smart Chicken Breast Strips|3 oz|84|160|14|9|7|0|400|prot
+Chicken nuggets (frozen)|6 nuggets|100|250|14|17|14|1|500|prot
+Quorn Pieces|1 portion|75|80|11|2|2|4|200|prot
+Quorn Fillets|1 fillet|52|50|7|2|1.3|3|160|prot
+Quorn Nuggets|5 nuggets|100|190|12|17|8|4|520|prot
+Quorn Southern Fried Bites|1 portion|100|200|12|18|9|4|600|prot
+Quorn Vegan Fishless Fingers|4 fingers|80|170|5|19|8|4|440|prot
+Beyond Burger|1 patty|113|230|20|7|14|2|390|prot
+Beyond Meat Beyond Sausage|1 sausage|76|190|16|5|12|2|500|prot
+Impossible Burger patty|1 patty|113|240|19|9|14|3|370|prot
+THIS Isn't Chicken Pieces|1 portion|90|120|19|3|3.5|4|400|prot
+Vivera Plant Chicken Shawarma|1 portion|88|140|17|3.5|6|3|600|prot
+Gardein Ultimate Chick'n Tenders|3 pieces|85|180|11|15|9|2|430|prot
+MorningStar Farms Chik'n Nuggets|4 nuggets|86|190|12|17|8|4|510|prot
+Linda McCartney Vegetarian Burgers|1 burger|85|180|14|6|11|3|500|prot
+Tofu, Cauldron Original|1/4 block|100|119|12.6|0.9|7|2|10|prot
+Tofu, Tofoo Naked|1/4 block|70|90|9.5|0.7|5.5|0.5|10|prot
+Tofu, smoked (Taifun)|1 portion|100|180|17|1|11|1|300|prot
+Tofu, silken|1/2 pack|150|83|8|2|4.4|0.3|10|prot
+Seitan (Biona/WheatMeat)|1 portion|100|130|24|5|2|0.5|400|prot
+Textured vegetable protein (dry)|1 serving|30|98|15|9|0.3|5|5|prot
+Tempeh (Tiba)|1 portion|100|190|19|9|8|4|10|prot
+Falafel (Cauldron)|4 falafel|80|190|6|18|10|5|460|prot
+Lentils, red (dry)|1 portion|50|160|12|24|0.6|4|5|veg
+Lentils, green/brown (dry)|1 portion|50|160|12|24|0.6|5|5|veg
+Lentils, Merchant Gourmet Puy (pouch)|1/2 pouch|125|170|11|24|1.5|6|10|veg
+Butter beans (canned, drained)|1/2 tin|120|125|7.5|19|0.5|6|200|veg
+Cannellini beans (canned, drained)|1/2 tin|120|115|8|16|0.6|7|200|veg
+Pinto beans (canned, drained)|1/2 tin|120|135|8|21|0.6|7|200|veg
+Mixed bean salad (canned)|1/2 tin|150|165|10|24|1.5|8|300|veg
+Refried beans (Old El Paso)|1/2 cup|120|105|6.5|16|0.7|6|500|veg
+Split peas (cooked)|1 portion|150|175|12|31|0.6|12|5|veg`);
+FOOD_X.push(`Brennans Today's Bread (white, 2 slices)|2 slices|76|180|6|34|1.3|2.3|330|grain
+Brennans Wholemeal|2 slices|76|170|8|28|2|5|330|grain
+Brennans Family Pan|2 slices|80|190|6.4|36|1.4|2.4|340|grain
+Brennans Be Good To Yourself|2 slices|60|135|5|25|1|2.5|250|grain
+Brennans Seeded Batch|2 slices|90|245|9|38|5|5|380|grain
+Pat the Baker Sliced Pan|2 slices|80|190|6.5|36|1.5|2.5|340|grain
+Pat the Baker Holsum|2 slices|80|185|7|33|2|4|340|grain
+Johnston Mooney & O'Brien Batch|2 slices|90|220|7|42|1.5|2.5|380|grain
+Cuisine de France Baguette|1/4 baguette|65|170|5.5|35|0.8|1.5|340|grain
+Cuisine de France Petit Pain|1 roll|65|170|5.5|35|0.8|1.5|320|grain
+Irish brown soda bread|1 slice|50|110|4|20|1.5|3|260|grain
+Irish wheaten bread|1 slice|50|115|4|20|2|3|260|grain
+Hovis Wholemeal Medium|2 slices|80|180|8.6|30|1.9|5.6|320|grain
+Hovis Soft White Medium|2 slices|80|190|6.4|36|1.3|2|330|grain
+Hovis Best of Both|2 slices|80|186|7.2|34|1.7|4|320|grain
+Hovis Seed Sensations|2 slices|88|240|9.6|34|6.8|5|330|grain
+Hovis Granary|2 slices|88|220|9|38|2.5|4.5|380|grain
+Warburtons Toastie White|2 slices|88|208|7.6|39|1.6|2.6|360|grain
+Warburtons Medium Wholemeal|2 slices|80|180|8.6|29|1.9|5.6|330|grain
+Warburtons Seeded Batch|2 slices|94|250|10|38|5.6|4.6|390|grain
+Warburtons Protein Thins|1 thin|42|110|8|15|1.7|3|190|grain
+Warburtons Sandwich Thins White|1 thin|42|100|3.8|19|0.9|1.6|200|grain
+Warburtons Wholemeal Sandwich Thins|1 thin|42|99|4.6|16|1.3|3.2|180|grain
+Warburtons Bagel Thins|1 thin|50|130|4.8|25|1|2|250|grain
+Warburtons Wraps White|1 wrap|64|190|5.4|33|3.4|1.9|350|grain
+Warburtons Gluten Free White|2 slices|70|170|2.9|30|4|4|350|grain
+Warburtons Burger Buns|1 bun|60|160|5.4|29|2.4|1.6|260|grain
+Kingsmill 50/50|2 slices|80|186|7.6|33|1.9|4|340|grain
+Kingsmill Medium White|2 slices|80|190|6.7|36|1.3|2.4|350|grain
+Kingsmill No Crusts|2 slices|80|190|6.5|36|1.6|2.4|340|grain
+Allinson's Wholemeal|2 slices|80|180|8.6|30|2|5.6|330|grain
+Jacksons Sourdough|2 slices|90|220|7.5|43|1.2|2.5|400|grain
+Lidl Rowan Hill Wholemeal|2 slices|80|180|8.6|30|2|5.6|330|grain
+Aldi Village Bakery Seeded|2 slices|88|240|9.5|34|6.5|5|340|grain
+Dave's Killer Bread 21 Whole Grains|1 slice|45|110|5|22|1.5|5|170|grain
+Dave's Killer Bread Thin-Sliced|1 slice|28|70|3|13|1|2|115|grain
+Nature's Own 100% Whole Wheat|1 slice|26|60|4|11|1|2|110|grain
+Nature's Own Honey Wheat|1 slice|26|70|3|13|1|1|125|grain
+Sara Lee Classic White|1 slice|28|70|2.5|13|1|1|140|grain
+Wonder Classic White|2 slices|50|130|4|25|1.5|1|240|grain
+Ezekiel 4:9 Sprouted Bread|1 slice|34|80|5|15|0.5|3|75|grain
+Pepperidge Farm Whole Grain 15 Grain|1 slice|43|110|5|20|2|3|170|grain
+Arnold Whole Grains 100% Whole Wheat|1 slice|43|110|5|20|1.5|3|170|grain
+Hawaiian rolls (King's)|1 roll|28|90|3|16|2|1|80|grain
+Brioche burger bun|1 bun|60|210|6|33|6|1.2|260|grain
+Hot dog roll|1 roll|55|150|5|27|2.4|1.3|280|grain
+Ciabatta roll|1 roll|80|210|7|40|2.5|2|400|grain
+Focaccia|1 slice|60|170|4.5|25|6|1.3|380|grain
+Garlic bread (Tesco baguette)|1/4 baguette|52|180|4|21|9|1.4|300|grain
+Naan, plain (Patak's)|1 naan|130|370|10|60|9|2.5|700|grain
+Naan, garlic & coriander|1 naan|130|370|10|60|9|2.5|720|grain
+Chapati / roti|1 chapati|45|135|4|22|3.5|3|160|grain
+Pitta, white|1 pitta|60|150|5.4|30|0.8|1.8|240|grain
+Pitta, wholemeal|1 pitta|60|145|6|27|1|4|240|grain
+Pitta, mini|1 mini pitta|30|75|2.7|15|0.4|0.9|120|grain
+Wrap, Old El Paso tortilla|1 tortilla|40|125|3.4|21|3|1|240|grain
+Wrap, Mission Original Large|1 wrap|61|186|5|31|4.3|1.6|360|grain
+Wrap, Mission Wholegrain|1 wrap|61|184|5.5|28|4.6|4|350|grain
+Wrap, Mission Carb Balance (US)|1 tortilla|45|70|5|19|3|15|300|grain
+Wrap, low calorie (BFree / Deli Kitchen)|1 wrap|42|90|3|14|1.6|6|180|grain
+Wrap, Ole Xtreme Wellness|1 tortilla|45|50|5|11|1.5|11|280|grain
+Corn tortilla|2 tortillas|52|110|3|23|1.4|3|20|grain
+Taco shells (Old El Paso)|2 shells|26|130|1.8|16|6.5|1.3|5|grain
+Rice cakes, Kallo Lightly Salted|2 cakes|15|57|1.2|12|0.4|0.5|60|grain
+Rice cakes, Snack a Jacks Caramel|1 bag|30|125|1.8|25|2|0.6|60|snack
+Rice cakes, Quaker Chocolate|2 cakes|24|120|1.5|18|4.5|1|30|snack
+Corn thins (Real Foods)|2 slices|12|45|1.2|9|0.4|1|30|grain
+Ryvita Original|2 slices|19|67|1.7|12|0.3|3.5|60|grain
+Ryvita Multigrain|2 slices|21|76|2.4|11|1.3|4|80|grain
+Jacob's Cream Crackers|3 crackers|24|103|2.3|16|3.2|0.9|140|grain
+Jacob's Cracker Crisps|1 bag|25|117|2|17|4.5|0.6|190|snack
+Carr's Water Biscuits|3 biscuits|18|74|1.7|14|1.3|0.6|90|grain
+Tuc Original|5 crackers|25|130|2|15|7|0.6|250|snack
+Ritz Crackers|5 crackers|16|80|1|10|4|0|135|snack
+Triscuit Original|6 crackers|28|120|3|20|3.5|3|160|grain
+Wheat Thins|16 crackers|31|140|2|22|5|2|220|snack
+Mary's Gone Crackers|13 crackers|30|140|3|21|5|3|180|snack
+Oatcakes (Nairn's Rough)|2 oatcakes|20|90|2|11|4|2|100|grain
+Nairn's Oat Biscuits Chocolate Chip|2 biscuits|20|95|1.6|13|4|1.3|50|sweet
+Pasta, dry (Barilla Spaghetti)|1 portion (dry)|75|270|9.5|53|1.5|2.3|0|grain
+Pasta, dry (penne)|1 portion (dry)|75|265|9.5|53|1.3|2.3|0|grain
+Pasta, wholewheat (dry)|1 portion (dry)|75|260|10|48|1.8|6|0|grain
+Pasta, gluten free (dry)|1 portion (dry)|75|270|5|59|1|1.5|0|grain
+Barilla Protein+ Penne (dry)|1 portion (dry)|75|265|13.5|47|1.5|4|0|grain
+Banza Chickpea Pasta (dry)|2 oz|56|190|11|32|3.5|5|50|grain
+Edamame spaghetti (Explore Cuisine dry)|1 portion|56|180|24|11|3|11|5|grain
+Red lentil pasta (dry)|1 portion|75|260|18|41|1.5|7|5|grain
+Fresh pasta, Giovanni Rana tortelloni (ricotta & spinach)|1/2 pack|125|340|13|43|12|3|600|ready
+Fresh pasta, Dell'Ugo Tortelloni|1/2 pack|150|420|17|56|13|3|700|ready
+Gnocchi (Dell'Ugo)|1/2 pack|200|300|7|66|0.6|3|900|grain
+Lasagne sheets (dry)|3 sheets|50|175|6|35|0.8|1.5|0|grain
+Egg noodles, dry (Amoy)|1 nest|50|175|6|34|1.5|1.5|30|grain
+Rice noodles (cooked)|1 portion|200|220|3.6|48|0.4|1.8|40|grain
+Udon noodles (pouch)|1 pouch|150|190|5|39|0.6|1.5|300|grain
+Soba noodles (cooked)|1 portion|200|200|10|42|0.2|2|120|grain
+Shirataki / konjac noodles|1 pack|200|20|0|1|0|6|10|grain
+Couscous (dry)|1 portion|60|215|7.5|43|1|2|5|grain
+Bulgur wheat (cooked)|1 cup|180|150|5.6|34|0.4|8|10|grain
+Pearl barley (cooked)|1 cup|160|190|3.5|44|0.7|6|5|grain
+Freekeh (cooked)|1 cup|160|200|7|40|1.5|7|5|grain
+Rice, basmati (dry)|1 portion (dry)|75|265|6.5|58|0.5|0.8|0|grain
+Rice, brown (dry)|1 portion (dry)|75|270|5.6|57|2|2.6|0|grain
+Rice, wild (cooked)|1 cup|165|165|6.5|35|0.6|3|5|grain
+Ben's Original Microwave Rice Basmati|1/2 pouch|125|190|4|40|1.6|0.5|5|grain
+Ben's Original Wholegrain Rice|1/2 pouch|125|200|4.5|39|2.5|2|5|grain
+Ben's Original Mexican Style Rice|1/2 pouch|125|205|4.5|40|2.6|2|500|grain
+Ben's Original Egg Fried Rice|1/2 pouch|125|220|5|40|4|1.5|500|grain
+Ben's Original Spicy Mexican|1/2 pouch|125|200|4.3|38|3|2|500|grain
+Ben's Original Golden Vegetable|1/2 pouch|125|205|4.5|41|2.5|1.5|300|grain
+Tilda Steamed Basmati Pure|1/2 pouch|125|190|4.4|39|1.7|0.6|0|grain
+Tilda Lime & Coriander Basmati|1/2 pouch|125|200|4.3|39|3|0.6|300|grain
+Tilda Pilau Basmati|1/2 pouch|125|210|4.3|40|3.6|1|330|grain
+Tilda Brown Basmati & Quinoa|1/2 pouch|125|210|5|38|3.5|3|10|grain
+Veetee Dine In Rice Basmati|1 tray|280|380|7|82|2|1.5|0|grain
+Mug shot Pasta Cheese & Broccoli|1 sachet made|250|200|5|38|2.6|2|900|ready
+Uncle Ben's / Ben's Ready Rice Jasmine (US)|1 cup|140|210|4|42|3|0|10|grain
+Minute Rice White|1 cup cooked|175|190|4|43|0|1|0|grain
+Quinoa, dry|1 portion (dry)|60|220|8.4|38|3.6|4.2|3|grain
+Potatoes, new (boiled)|1 portion|175|130|2.9|30|0.5|2.6|10|grain
+Potatoes, roast (in oil)|1 portion|175|260|5|40|9|4|20|grain
+Potatoes, mashed (with butter & milk)|1 portion|200|210|3.6|30|9|2.5|300|grain
+Potatoes, baby (Albert Bartlett)|1 portion|175|140|3|30|0.4|2.6|10|grain
+McCain Home Chips Straight Cut|1 portion|125|190|3|29|6.3|2.6|60|grain
+McCain Crispy French Fries|1 portion|125|240|3|33|10|3|300|grain
+McCain Wedges|1 portion|125|205|3|30|7.5|3|300|grain
+McCain Hash Browns|2 pieces|80|160|1.5|19|8.5|2|330|grain
+McCain Potato Smiles|5 smiles|80|160|2|20|8|2|300|grain
+Ore-Ida Golden Crinkles|1 portion|84|130|2|19|5|2|290|grain
+Ore-Ida Tater Tots|9 pieces|86|160|2|20|8|2|420|grain
+Sweet potato fries (frozen)|1 portion|125|210|2|31|8|4|200|grain
+Air-fried chips (homemade, 1 tsp oil)|1 portion|200|200|4|38|4|4|20|grain
+Waffles, potato (Birds Eye)|2 waffles|114|200|2.5|26|9|2|500|grain
+Cassava / yuca (boiled)|1 cup|206|330|2.8|78|0.6|3.7|30|grain
+Plantain (fried)|1 portion|100|240|1.5|40|9|2.4|5|grain
+Polenta (cooked)|1 portion|200|140|3|30|0.5|1|5|grain
+Cornbread|1 piece|65|200|4.5|28|7|1.5|360|grain
+Stuffing (Paxo, made up)|1 portion|60|100|3|19|0.8|1.6|330|grain
+Yorkshire pudding (Aunt Bessie's)|2 puddings|40|110|3.6|13|4.8|0.6|130|grain
+Pastry, puff (ready rolled)|1/6 sheet|53|210|3|20|13|1|160|grain
+Pizza base (thin, plain)|1/2 base|75|210|6|42|2|2|400|grain`);
+/* EXTENDED BRAND DATABASE (part 2): fruit, veg, nuts, protein bars & shakes, crisps, chocolate, biscuits, ice cream */
+FOOD_X.push(`Apple, Pink Lady|1 medium|170|95|0.5|22|0.2|3.5|0|fruit
+Apple, Granny Smith|1 medium|170|90|0.6|21|0.3|4|0|fruit
+Pear, conference|1 medium|170|98|0.6|24|0.2|5|0|fruit
+Banana, small|1 small|100|89|1.1|23|0.3|2.6|0|fruit
+Banana, large|1 large|136|121|1.5|31|0.4|3.5|0|fruit
+Clementine / satsuma|2 fruits|150|70|1.3|17|0.2|2.6|0|fruit
+Grapes, red seedless|1 handful|80|55|0.6|14|0.1|0.7|0|fruit
+Grapes, green|1 cup|150|104|1|27|0.2|1.4|0|fruit
+Strawberries|1 cup|150|48|1|11|0.5|3|0|fruit
+Watermelon|1 slice|280|85|1.7|21|0.4|1.1|0|fruit
+Melon, cantaloupe|1 slice|160|55|1.3|13|0.3|1.4|25|fruit
+Melon, honeydew|1 slice|160|58|0.9|14|0.2|1.3|30|fruit
+Pineapple (fresh)|1 cup chunks|165|82|0.9|22|0.2|2.3|0|fruit
+Mango (fresh)|1 cup|165|99|1.4|25|0.6|2.6|0|fruit
+Kiwi|2 kiwis|150|90|1.7|22|0.8|4.5|5|fruit
+Peach / nectarine|1 medium|150|60|1.4|14|0.4|2.3|0|fruit
+Plums|2 plums|130|60|0.9|15|0.4|1.8|0|fruit
+Cherries|1 cup|140|88|1.5|22|0.3|3|0|fruit
+Pomegranate seeds|1/2 cup|87|72|1.5|16|1|3.5|0|fruit
+Grapefruit|1/2 fruit|123|52|1|13|0.2|2|0|fruit
+Blackberries|1 cup|144|62|2|14|0.7|7.6|0|fruit
+Figs (fresh)|2 figs|100|74|0.8|19|0.3|2.9|0|fruit
+Dried apricots|5 apricots|40|96|1.4|25|0.2|2.9|5|fruit
+Dried mango|1 handful|40|130|1|32|0.4|1.5|30|fruit
+Dried cranberries (Craisins)|1/4 cup|40|130|0|34|0.5|2|0|fruit
+Prunes|5 prunes|40|96|0.9|25|0.2|2.8|0|fruit
+Dates, Deglet Nour|5 dates|35|100|0.9|26|0.1|2.8|0|fruit
+Sun-Maid Raisins mini box|1 box|14|42|0.4|11|0|0.5|0|fruit
+Fruit cocktail in juice (Del Monte)|1/2 tin|200|90|0.8|21|0|1.6|10|fruit
+Peaches in juice (canned)|1/2 tin|200|90|1|21|0|2|10|fruit
+Mandarin segments in juice|1/2 tin|150|60|0.8|14|0|1|10|fruit
+Applesauce, unsweetened|1 cup|244|100|0.4|28|0.2|2.7|5|fruit
+Bear Yoyos Strawberry|1 roll|20|55|0.4|12|0.1|2|0|fruit
+Fruit pot (Del Monte Fruitini)|1 pot|185|90|0.6|21|0|1|10|fruit
+Frozen berry mix (Aldi)|1 cup|140|60|1.2|12|0.4|4.5|0|fruit
+Frozen mango chunks|1 cup|140|90|1|21|0.4|2.4|0|fruit
+Frozen pineapple chunks|1 cup|140|70|0.7|17|0.1|2|0|fruit
+Açaí puree (frozen pack)|1 pack|100|70|1|3|5|3|10|fruit
+Avocado, whole (Hass)|1 avocado|136|218|2.7|12|20|9|10|fat
+Asparagus|6 spears|90|18|2|3.5|0.1|1.9|0|veg
+Aubergine / eggplant (roasted, oil)|1 cup|100|100|1|9|7|3|5|veg
+Beetroot (cooked)|1 portion|80|36|1.4|8|0.1|1.6|60|veg
+Brussels sprouts|1 portion|80|34|2.8|5.6|1|3|10|veg
+Butternut squash (roasted)|1 cup|200|90|2|23|0.2|6|10|veg
+Cauliflower|1 portion|100|25|1.9|5|0.3|2|30|veg
+Cauliflower rice (frozen)|1 cup|100|25|2|4|0.3|2|20|veg
+Celery|2 sticks|80|11|0.5|2.4|0.1|1.3|60|veg
+Courgette / zucchini|1 medium|200|34|2.4|6|0.6|2|15|veg
+Cucumber|1/2 cucumber|150|23|1|5|0.2|0.8|0|veg
+Garlic|3 cloves|9|13|0.6|3|0|0.2|0|veg
+Leeks (boiled)|1 leek|100|31|0.8|7.6|0.2|1|10|veg
+Lettuce, iceberg|1/4 head|130|18|1|4|0.2|1.6|10|veg
+Lettuce, romaine|2 cups|94|16|1.2|3|0.3|2|10|veg
+Onion|1 medium|110|44|1.2|10|0.1|1.9|5|veg
+Onion, red|1/2 onion|60|24|0.6|5.6|0|1|0|veg
+Spring onions|3 onions|45|14|0.8|3.3|0|1.2|5|veg
+Parsnips (roasted)|1 portion|100|120|1.6|19|4|5|10|veg
+Rocket / arugula|1 bag|60|15|1.6|2.2|0.4|1|20|veg
+Spinach (cooked)|1 cup|180|41|5.3|6.8|0.5|4.3|120|veg
+Sugar snap peas|1 cup|100|42|2.8|7.5|0.2|2.6|5|veg
+Tenderstem broccoli|1 portion|80|28|3|2.6|0.5|2.5|10|veg
+Turnip / swede (mashed)|1 portion|150|50|1.4|10|0.3|3|20|veg
+Bean sprouts|1 cup|100|30|3|6|0.2|1.8|5|veg
+Pak choi / bok choy|1 head|150|20|2.3|3|0.3|1.5|100|veg
+Kimchi|1/2 cup|75|15|1|2.4|0.4|1.2|500|veg
+Sauerkraut|1/2 cup|75|14|0.7|3|0.1|2.2|500|veg
+Pickles / gherkins|2 spears|60|7|0.3|1.4|0.1|0.6|560|veg
+Olives, green|10 olives|40|58|0.4|1.5|6|1.3|620|fat
+Olives, black (Kalamata)|10 olives|40|90|0.6|2|9|1|600|fat
+Sun-dried tomatoes in oil|5 pieces|25|53|0.9|3|4.3|1.5|40|veg
+Roasted red peppers (jar)|1/2 jar|100|30|1|5|0.5|1.5|400|veg
+Sweetcorn on the cob|1 cob|150|130|5|27|1.8|3|5|veg
+Birds Eye Garden Peas|1 portion|80|60|4.8|8|1|5|0|veg
+Birds Eye Steamfresh Mixed Veg|1 bag|135|80|4|11|1.5|5|20|veg
+Green Giant Riced Cauliflower|1 cup|85|20|2|3|0|2|20|veg
+Stir-fry vegetables (Tesco bag)|1/2 bag|150|45|2.5|7|0.6|3|20|veg
+Coleslaw (Tesco)|2 tbsp|50|100|0.6|3|9.5|1|120|veg
+Coleslaw, reduced fat|2 tbsp|50|55|0.6|4|4|1|140|veg
+Potato salad (deli)|1/2 cup|125|180|2|17|11|1.5|400|veg
+Vegetable soup (homemade)|1 bowl|300|120|4|20|2.5|5|600|veg
+Gazpacho (Alvalle)|1 glass|250|108|2|8|7|2|900|veg
+Mushrooms, raw|1 cup|70|15|2.2|2.3|0.2|0.7|5|veg
+Tomatoes, chopped canned (Napolina)|1/2 tin|200|42|2|7|0.2|1.6|20|veg
+Passata (Cirio)|1/2 jar|250|75|3.5|12|0.5|3|30|sauce
+Tomato puree|1 tbsp|15|11|0.7|2|0|0.4|20|sauce
+Almonds, Blue Diamond Roasted Salted|1 handful|28|170|6|5|15|3|90|fat
+Almonds, Blue Diamond Smokehouse|1 handful|28|170|6|5|15|3|170|fat
+Cashews, roasted salted|1 handful|30|180|5|8|15|1|100|fat
+Peanuts, dry roasted (KP)|1 handful|30|180|8|3|15|2|200|fat
+KP Salted Peanuts|1 bag|50|303|12|5|26|3.3|200|fat
+KP Honey Roast Peanuts|1 bag|50|294|11|13|22|3|190|fat
+Planters Honey Roasted Peanuts|1 oz|28|160|6|8|13|2|80|fat
+Pistachios (in shell)|1 handful (with shells)|50|150|5.5|7|12|2.8|5|fat
+Walnuts|1 handful|30|196|4.6|2|20|2|0|fat
+Brazil nuts|3 nuts|15|99|2.2|0.6|10|1.1|0|fat
+Pecans|1 handful|30|207|2.8|4|22|2.9|0|fat
+Macadamias|1 handful|30|216|2.4|4|23|2.6|0|fat
+Hazelnuts|1 handful|30|190|4.3|5|18|2.9|0|fat
+Pine nuts|1 tbsp|10|67|1.4|1.3|6.8|0.4|0|fat
+Pumpkin seeds|1 tbsp|15|85|4.5|1.6|7|0.9|0|fat
+Sunflower seeds|1 tbsp|15|88|3|3|7.7|1.3|0|fat
+Hemp seeds|1 tbsp|10|55|3.2|0.9|4.9|0.4|0|fat
+Sesame seeds|1 tbsp|9|52|1.6|2|4.5|1|0|fat
+Linseed / flax (whole)|1 tbsp|10|53|1.8|2.9|4.2|2.7|0|fat
+Coconut, desiccated|1 tbsp|6|36|0.4|1.3|3.7|0.9|0|fat
+Coconut oil|1 tbsp|14|121|0|0|14|0|0|fat
+Butter, Kerrygold (1 tbsp)|1 tbsp|14|102|0.1|0|11.5|0|80|fat
+Olive oil (1 tsp)|1 tsp|5|41|0|0|4.5|0|0|fat
+Rapeseed oil (1 tbsp)|1 tbsp|14|124|0|0|14|0|0|fat
+Frylight 1 cal spray|5 sprays|1|1|0|0|0.1|0|0|fat
+Mayonnaise (Hellmann's Real)|1 tbsp|15|108|0.2|0.2|12|0|90|sauce
+Hellmann's Light Mayo|1 tbsp|15|40|0.1|1|4|0|90|sauce
+Hellmann's Vegan Mayo|1 tbsp|15|80|0|1|8.5|0|90|sauce
+Peanut butter, Whole Earth Smooth|1 tbsp|15|94|3.8|1.8|7.8|1.2|60|fat
+Peanut butter, Whole Earth Crunchy|1 tbsp|15|94|3.8|1.8|7.8|1.2|60|fat
+Peanut butter, Meridian Natural|1 tbsp|15|90|4.3|1.6|7.4|1.2|0|fat
+Peanut butter, Skippy Creamy|2 tbsp|32|190|7|7|16|2|140|fat
+Peanut butter, Jif Creamy|2 tbsp|33|190|7|8|16|2|140|fat
+Peanut butter, Reese's Spread|2 tbsp|32|190|6|10|16|2|140|fat
+Peanut butter, Sun-Pat Smooth|1 tbsp|15|93|3.8|2.4|7.5|1|60|fat
+Peanut butter, Manilife Deep Roast|1 tbsp|15|94|4|1.8|7.7|1|30|fat
+PB2 Powdered Peanut Butter|2 tbsp|13|60|6|4|1.5|1|90|fat
+PBfit Peanut Butter Powder|2 tbsp|16|70|8|6|2|2|0|fat
+Almond butter (Meridian)|1 tbsp|15|95|3.3|1|8.5|1.6|0|fat
+Cashew butter|1 tbsp|15|90|2.7|4.5|7.5|0.4|0|fat
+Tahini|1 tbsp|15|90|2.6|3|8|1.4|5|fat
+Nutella|1 tbsp|15|81|0.9|8.6|4.6|0.5|5|sweet
+Biscoff spread (Lotus)|1 tbsp|15|88|0.7|8.6|5.7|0.2|20|sweet
+Hazelnut spread, Nutella B-ready|1 bar|22|114|1.8|13|6|0.8|30|sweet
+Myprotein Smooth Peanut Butter|1 tbsp|15|90|4.5|1.6|7.3|1.2|0|fat
+Trail mix (Tesco Super Mix)|1 handful|30|150|4|11|10|2|5|fat
+Graze Protein Power|1 punnet|30|152|5.4|12|9.4|1.8|60|snack
+Graze Lightly Salted Rosemary Crunch|1 punnet|26|130|3.4|14|6|2.3|130|snack
+Wonderful Pistachios No Shells (Chili Roasted)|1/4 cup|28|160|6|8|13|3|210|fat`);
+FOOD_X.push(`Grenade Carb Killa Chocolate Chip Salted Caramel|1 bar|60|214|20|13|8.6|5.8|150|bar
+Grenade Carb Killa Cookies & Cream|1 bar|60|216|21|12|9.1|5.6|140|bar
+Grenade Carb Killa Peanut Nutter|1 bar|60|218|20|13|9.3|5.4|200|bar
+Grenade Carb Killa White Chocolate Cookie|1 bar|60|220|21|13|9.5|5.5|150|bar
+Grenade Carb Killa Birthday Cake|1 bar|60|219|20|13|9.3|5.7|150|bar
+Grenade Carb Killa Dark Chocolate Raspberry|1 bar|60|208|20|15|7.2|5.8|130|bar
+Grenade Carb Killa Oreo|1 bar|60|221|20|14|9|4.8|190|bar
+Grenade Protein Shake Fudge Brownie|1 bottle|330|171|25|9|3.3|3|330|bar
+Fulfil Chocolate Peanut Butter|1 bar|55|198|20|15|7|3|150|bar
+Fulfil Chocolate Caramel|1 bar|55|196|20|16|6|3|150|bar
+Fulfil Cookie Dough|1 bar|55|199|20|16|6.4|3|170|bar
+Fulfil Strawberry Cheesecake|1 bar|55|195|20|16|6|3|150|bar
+Fulfil Chocolate Orange|1 bar|55|197|20|16|6.3|3|150|bar
+Barebells Salty Peanut|1 bar|55|200|20|16|7.5|2|220|bar
+Barebells Cookies & Cream|1 bar|55|200|20|15|7.4|2|200|bar
+Barebells Caramel Cashew|1 bar|55|200|20|16|7|3|170|bar
+Barebells White Chocolate Almond|1 bar|55|200|20|14|8|2|180|bar
+Barebells Hazelnut Nougat|1 bar|55|199|20|15|8|2|180|bar
+Barebells Soft Caramel Choco|1 bar|55|200|16|19|8|2|170|bar
+Barebells Soft Salted Caramel|1 bar|55|200|16|19|8|2|200|bar
+Barebells Vegan Hazelnut Nougat|1 bar|55|200|15|17|9.6|3.4|150|bar
+Quest Bar Chocolate Chip Cookie Dough|1 bar|60|190|21|21|8|14|270|bar
+Quest Bar Cookies & Cream|1 bar|60|190|21|22|7|14|200|bar
+Quest Bar Birthday Cake|1 bar|60|180|20|23|6|13|200|bar
+Quest Bar Chocolate Brownie|1 bar|60|200|20|23|9|12|260|bar
+Quest Hero Bar Chocolate Caramel Pecan|1 bar|60|190|17|25|10|12|170|bar
+Quest Protein Chips Nacho Cheese|1 bag|32|140|19|5|5|1|290|snack
+Quest Protein Chips Loaded Taco|1 bag|32|140|19|4|5|1|300|snack
+Quest Protein Cookie Peanut Butter|1 cookie|58|250|15|23|17|9|230|bar
+Quest Peanut Butter Cups|2 cups|42|220|11|21|17|7|130|bar
+ONE Bar Birthday Cake|1 bar|60|220|20|23|8|1|200|bar
+ONE Bar Peanut Butter Pie|1 bar|60|220|20|22|9|1|170|bar
+ONE Bar Maple Glazed Doughnut|1 bar|60|220|20|23|8|1|170|bar
+ONE Bar Almond Bliss|1 bar|60|220|20|22|9|1|160|bar
+PhD Smart Bar Chocolate Brownie|1 bar|64|240|20|16|10|3.5|130|bar
+PhD Smart Bar Cookies & Cream|1 bar|64|240|20|17|9.6|3|150|bar
+PhD Smart Bar Caramel Crisp|1 bar|64|239|20|17|9.8|3|130|bar
+PhD Smart Bar Plant Choc Peanut|1 bar|64|240|20|15|10|5|200|bar
+Misfits Vegan Chocolate Caramel|1 bar|45|185|15|13|7.5|5|60|bar
+Misfits Vegan Cookie Butter|1 bar|45|190|15|12|8|5|60|bar
+Myprotein Layered Bar Cookies & Cream|1 bar|60|222|20|17|8.6|5|190|bar
+Myprotein Layered Bar Birthday Cake|1 bar|60|220|20|18|8|5|180|bar
+Myprotein Layered Bar Chocolate Peanut|1 bar|60|222|20|17|9|5|200|bar
+Myprotein Crispy Protein Wafer Vanilla|1 wafer|42|209|15|14|11|1|90|bar
+Myprotein Protein Brownie|1 brownie|60|245|23|22|9|3|200|bar
+Myprotein Protein Cookie Double Chocolate|1 cookie|75|306|37|24|9|3.4|400|bar
+Myprotein Lean Protein Bar|1 bar|45|156|15|14|5|3|100|bar
+Myprotein Retro Crispy Protein Bar|1 bar|50|200|15|20|6.5|1|170|bar
+Bulk Complete Protein Bar Chocolate Fudge|1 bar|50|175|20|15|5|3|140|bar
+Bulk Complete Protein Bar Salted Caramel|1 bar|50|177|20|15|5.5|3|160|bar
+Bulk Protein Flapjack|1 flapjack|75|320|20|35|11|3|80|bar
+Optimum Nutrition Protein Crisp Bar Peanut Butter|1 bar|65|240|20|17|10|1|200|bar
+Optimum Nutrition Protein Wafer|1 wafer|42|214|15|15|10|1|80|bar
+Pure Protein Bar Chocolate Deluxe|1 bar|50|180|20|17|5|2|190|bar
+Pure Protein Bar Chocolate Peanut Butter|1 bar|50|200|20|16|6|2|200|bar
+Premier Protein Bar Chocolate Peanut Butter|1 bar|72|280|30|22|9|4|280|bar
+Built Bar Coconut|1 bar|49|130|17|18|4|4|130|bar
+Built Puff Churro|1 bar|40|140|15|18|3|0|130|bar
+RXBAR Chocolate Sea Salt|1 bar|52|200|12|24|9|5|260|bar
+RXBAR Peanut Butter Chocolate|1 bar|52|210|12|22|9|5|200|bar
+Clif Bar Chocolate Chip|1 bar|68|250|10|45|5|4|140|bar
+Clif Bar Crunchy Peanut Butter|1 bar|68|260|11|40|7|4|230|bar
+Clif Builders Chocolate Peanut Butter|1 bar|68|290|20|30|10|2|330|bar
+Kind Bar Dark Chocolate Nuts & Sea Salt|1 bar|40|200|6|16|15|7|125|bar
+Kind Bar Peanut Butter Dark Chocolate|1 bar|40|200|7|14|13|5|60|bar
+Kind Protein Double Dark Chocolate Nut|1 bar|50|250|12|18|17|5|140|bar
+LÄRABAR Peanut Butter Cookie|1 bar|45|220|7|23|12|3|80|bar
+Nakd Cocoa Orange|1 bar|35|141|3.3|17|6.5|2.4|0|bar
+Nakd Peanut Delight|1 bar|35|144|4.2|16|7|2.5|0|bar
+Nakd Berry Delight|1 bar|35|134|2.6|20|5|2.4|0|bar
+Trek Protein Flapjack Cocoa Oat|1 bar|50|220|9.5|22|10|2.5|50|bar
+Trek Protein Bar Peanut Power|1 bar|55|224|11|24|9|2.6|60|bar
+Eat Natural Dark Chocolate, Cranberries & Macadamia|1 bar|45|234|3.4|20|15|3.3|10|bar
+Eat Natural Protein Packed Peanuts & Chocolate|1 bar|45|242|11|12|17|4|10|bar
+Deliciously Ella Cacao & Almond Oat Bar|1 bar|50|212|4|25|10|3.8|5|bar
+Graze Cocoa Vanilla Protein Flapjack|1 bar|45|205|5|23|10|2.6|60|bar
+Graze Dark Choc Cherry Oat Bites|1 pack|30|135|2|17|6.5|1.6|20|bar
+Kellogg's Rice Krispies Squares Chewy Marshmallow|1 bar|28|121|1|20|4|0.3|60|sweet
+Oatee Flapjack|1 flapjack|85|380|4.5|46|19|3|100|sweet
+Fibre One 90 Calorie Brownie|1 bar|24|90|1.2|14|3|3.4|60|sweet
+Fibre One Chewy Bar Oats & Chocolate|1 bar|40|140|2|29|4|9|95|bar
+Special K Protein Bar Chocolate|1 bar|28|110|6|14|3.5|2.5|70|bar
+Alpen Light Chocolate & Orange|1 bar|19|61|0.9|11|1.1|3.2|30|bar
+Alpen Fruit & Nut Bar|1 bar|29|110|1.8|20|2.4|1.6|20|bar
+Nature Valley Protein Salted Caramel Nut|1 bar|40|190|10|14|12|5|160|bar
+Snickers Hi Protein Bar|1 bar|55|209|20|16|7.4|1.4|170|bar
+Snickers Protein Bar (small)|1 bar|47|190|18|16|7|1.5|180|bar
+Mars Protein Bar|1 bar|50|190|19|18|5.8|1.5|180|bar
+Bounty Protein Bar|1 bar|52|200|15|19|8|3|100|bar
+Twix Protein Bar|1 bar|50|190|15|20|7|1.5|100|bar
+Kinder Bueno Protein (Barebells-style)|1 bar|55|200|20|16|8|2|200|bar
+Cadbury Dairy Milk Protein Bar|1 bar|35|135|10|14|5|1|70|bar
+Cadbury Protein Shake Chocolate|1 bottle|300|180|25|13|3|1|300|bar
+Lucozade Sport Protein Bar|1 bar|40|150|13|15|4|0.8|90|bar
+Myprotein Impact Whey Vanilla|1 scoop|25|103|21|1.5|1.9|0|50|bar
+Myprotein Impact Whey Chocolate Smooth|1 scoop|25|103|18|2.2|2|0|50|bar
+Myprotein Impact Whey Isolate|1 scoop|25|93|22|0.6|0.1|0|60|bar
+Myprotein Clear Whey Isolate Peach Tea|1 scoop|25|90|20|1|0|0|30|bar
+Myprotein Vegan Blend|1 scoop|30|111|20|3.4|1.8|1.6|200|bar
+Myprotein Impact Diet Whey|1 scoop|25|91|19|2|0.8|0|90|bar
+Myprotein Weight Gainer Blend|1 serving|100|388|31|50|6|2|220|bar
+Myprotein Instant Oats|1 serving|100|375|8|65|8|8|0|bar
+Optimum Nutrition Gold Standard Whey Double Rich Chocolate|1 scoop|30|120|24|3|1.5|1|130|bar
+Optimum Nutrition Gold Standard Whey Vanilla Ice Cream|1 scoop|31|120|24|3|1.5|0|100|bar
+Optimum Nutrition Gold Standard Casein Chocolate|1 scoop|34|120|24|3|1|1|240|bar
+Optimum Nutrition Serious Mass|1 serving (2 scoops)|167|625|25|126|2.5|2|250|bar
+Optimum Nutrition Gold Standard Plant|1 scoop|34|130|24|5|1.5|2|380|bar
+PhD Diet Whey Belgian Chocolate|1 scoop|25|92|17|3.4|1.4|1|90|bar
+PhD Pharma Whey HT+|1 scoop|25|98|20|2|1.3|0|60|bar
+Applied Nutrition Clear Whey|1 scoop|25|90|20|1|0|0|30|bar
+Applied Nutrition ISO-XP|1 scoop|25|95|22|0.7|0.3|0|60|bar
+Bulk Pure Whey Protein|1 scoop|30|120|23|2|2|0|100|bar
+Bulk Clear Whey Isolate|1 scoop|25|90|20|1|0|0|30|bar
+Bulk Vegan Protein Powder|1 scoop|30|118|21|2.4|2.5|1.5|300|bar
+Ghost Whey Peanut Butter Cereal Milk|1 scoop|38|130|25|4|1.5|1|180|bar
+Dymatize ISO100 Gourmet Chocolate|1 scoop|32|110|25|1|0.5|0|160|bar
+Dymatize Elite Casein|1 scoop|34|120|25|3|1|1|240|bar
+Isopure Zero Carb|1 scoop|31|110|25|0|0.5|0|200|bar
+Transparent Labs 100% Grass-Fed Whey|1 scoop|32|130|28|1|2|0|70|bar
+Orgain Organic Protein Powder|2 scoops|46|150|21|15|4|5|260|bar
+Vega Sport Premium Protein|1 scoop|44|160|30|6|3|2|450|bar
+Huel Black Edition|1 serving|90|400|40|17|17|6|300|bar
+Huel Ready-to-drink Chocolate|1 bottle|500|400|20|36|19|5|500|bar
+Huel Daily Greens|1 scoop|12|35|1|3.5|0.8|1.6|20|bar
+Huel Hot & Savoury Mac & Cheese|1 pot|94|400|25|42|14|7|900|ready
+Ensure Original Vanilla|1 bottle|237|220|9|33|6|0|200|bar
+Ensure Max Protein|1 bottle|330|150|30|6|1.5|1|330|bar
+Premier Protein Shake Chocolate|1 bottle|325|160|30|5|3|1|370|bar
+Premier Protein Shake Caramel|1 bottle|325|160|30|4|3|1|380|bar
+Fairlife Core Power Elite 42g Chocolate|1 bottle|414|230|42|9|3.5|1|330|bar
+Fairlife Nutrition Plan Chocolate|1 bottle|340|150|30|4|2.5|1|350|bar
+Muscle Milk Genuine Chocolate|1 carton|330|160|25|9|4.5|5|270|bar
+Shamrock Farms Rockin' Refuel|1 bottle|355|200|20|26|2.5|0|300|bar
+Grenade Protein Shake Cookies & Cream|1 bottle|330|171|25|9|3.3|3|330|bar
+Nesquik Protein Power Chocolate|1 bottle|325|190|15|26|3|1|230|bar
+Upbeat Protein Drink Chocolate|1 bottle|250|150|20|12|1.6|0|170|bar
+Lucozade Sport Protein Shake|1 bottle|330|185|25|13|3|1|330|bar
+Mars Protein Milkshake|1 bottle|330|190|21|18|3.6|0.5|300|bar
+Snickers Protein Milk Drink|1 bottle|330|180|20|17|3.6|0.5|300|bar
+Barebells Protein Milkshake Chocolate|1 carton|330|150|24|8|2.6|0|270|bar
+Myprotein Clear Vegan Protein|1 scoop|20|70|16|0.4|0|0|100|bar
+Creatine monohydrate|1 scoop|5|0|0|0|0|0|0|bar
+Collagen peptides (Vital Proteins)|2 scoops|20|70|18|0|0|0|80|bar
+BCAA drink powder|1 scoop|10|10|0|0|0|0|10|bar
+Pre-workout (C4 Original)|1 scoop|6.5|5|0|1|0|0|100|bar
+Electrolyte tab (SiS Hydro / Nuun)|1 tab in 500 ml|500|10|0|2|0|0|380|drink
+Liquid I.V. Hydration Multiplier|1 stick|16|45|0|11|0|0|500|drink
+DripDrop ORS|1 stick|10|35|0|9|0|0|330|drink
+SiS GO Isotonic Gel|1 gel|60|87|0|22|0|0|10|bar
+SiS Beta Fuel Gel|1 gel|60|158|0|40|0|0|20|bar
+Maurten Gel 100|1 gel|40|100|0|25|0|0|30|bar
+GU Energy Gel|1 gel|32|100|0|22|0|0|60|bar
+High5 Energy Gel|1 gel|40|91|0|23|0|0|20|bar
+Clif Bloks Energy Chews|3 chews|30|100|0|24|0|0|70|bar
+Maurten Drink Mix 320|1 bottle (500 ml)|500|320|0|79|0|0|200|drink
+Precision Fuel PF 30 Gel|1 gel|51|120|0|30|0|0|0|bar`);
+FOOD_X.push(`Tayto Cheese & Onion|1 bag|25|130|1.6|13|8|1|200|snack
+Tayto Salt & Vinegar|1 bag|25|130|1.5|13|8|1|230|snack
+Tayto Smoky Bacon|1 bag|25|130|1.5|13|8|1|230|snack
+Tayto Snax|1 bag|22|113|1|13|6|0.4|200|snack
+Tayto Waffles|1 bag|27|140|1.4|16|8|1|240|snack
+Tayto Popcorn Sweet & Salty|1 bag|23|110|1.5|15|5|2|120|snack
+Hunky Dorys Buffalo|1 bag|45|230|2.7|25|13|2|300|snack
+Hunky Dorys Sour Cream & Onion|1 bag|45|230|2.7|25|13|2|300|snack
+King Crisps Cheese & Onion|1 bag|25|133|1.5|13|8.5|1|170|snack
+Keogh's Dubliner Cheese & Onion|1 bag|50|250|3|26|15|2|280|snack
+Keogh's Sea Salt & Irish Cider Vinegar|1 bag|50|250|3|26|15|2|300|snack
+O'Donnells Mature Irish Cheese & Onion|1 bag|50|250|3.3|27|14|2.5|300|snack
+Perri Sizzling Sausage|1 bag|25|130|1.5|13|8|1|200|snack
+Meanies Pickled Onion|1 bag|17|85|0.9|11|4.2|0.4|190|snack
+Walkers Ready Salted|1 bag|25|132|1.6|12|8.5|1.1|130|snack
+Walkers Cheese & Onion|1 bag|25|132|1.6|12|8.4|1.1|130|snack
+Walkers Salt & Vinegar|1 bag|25|131|1.5|12|8.4|1.1|200|snack
+Walkers Prawn Cocktail|1 bag|25|133|1.5|12|8.5|1.1|130|snack
+Walkers Baked Ready Salted|1 bag|22|98|1.4|16|3|1.2|130|snack
+Walkers Max Paprika|1 bag|50|265|3|26|17|2|300|snack
+Walkers Sensations Thai Sweet Chilli|1 bag|40|201|2.4|23|11|1.8|230|snack
+Walkers Sensations Balsamic Vinegar & Onion|1 bag|40|200|2.5|22|11|1.9|260|snack
+Walkers Squares Salt & Vinegar|1 bag|22|101|1.3|14|4.4|0.8|180|snack
+Walkers Wotsits|1 bag|16.5|90|0.9|9.8|5.3|0.3|170|snack
+Walkers Quavers|1 bag|16|87|0.4|10|5|0.2|160|snack
+Walkers French Fries Ready Salted|1 bag|18|86|1|12|3.8|0.6|130|snack
+Walkers Monster Munch Pickled Onion|1 bag|22|108|1.2|13|5.6|0.4|180|snack
+Walkers Squares Cheese|1 bag|22|101|1.4|14|4.4|0.8|180|snack
+Skips Prawn Cocktail|1 bag|13|69|0.3|8|3.9|0.1|100|snack
+Frazzles|1 bag|23|110|1.6|14|5.3|0.5|330|snack
+Hula Hoops Original|1 bag|24|123|0.9|14|7.2|0.6|190|snack
+McCoy's Salt & Vinegar|1 bag|45|227|2.8|25|13|2|380|snack
+McCoy's Flame Grilled Steak|1 bag|45|230|2.8|25|13|2|380|snack
+Kettle Chips Sea Salt|1 bag|40|200|2.6|22|11|2|200|snack
+Kettle Chips Sea Salt & Balsamic Vinegar|1 bag|40|200|2.6|22|11|2|260|snack
+Kettle Chips Sweet Chilli|1 bag|40|200|2.6|22|11|2|250|snack
+Tyrrells Lightly Sea Salted|1 bag|40|200|2.8|21|11|2.3|200|snack
+Pipers Anglesey Sea Salt|1 bag|40|200|2.6|21|12|2|200|snack
+Pringles Original|1 serving (13 crisps)|25|134|1.4|13|8.5|1|130|snack
+Pringles Sour Cream & Onion|1 serving|25|134|1.5|13|8.5|1|150|snack
+Pringles Salt & Vinegar|1 serving|25|134|1.4|13|8.5|1|200|snack
+Pringles Texas BBQ|1 serving|25|134|1.5|13|8.5|1|150|snack
+Pringles Original (full tube)|1 tube|165|880|9|83|56|6|860|snack
+Pringles Rice Fusion|1 serving|25|125|1.3|15|6.5|1|150|snack
+Doritos Chilli Heatwave|1 bag|40|200|2.8|24|10|1.8|260|snack
+Doritos Tangy Cheese|1 bag|40|202|3|24|10|1.6|250|snack
+Doritos Cool Original|1 bag|40|200|2.9|24|10|1.7|240|snack
+Doritos Nacho Cheese (US)|1 oz|28|150|2|18|8|1|210|snack
+Doritos Cool Ranch (US)|1 oz|28|150|2|18|8|1|180|snack
+Lay's Classic|1 oz|28|160|2|15|10|1|170|snack
+Lay's Barbecue|1 oz|28|160|2|15|10|1|200|snack
+Lay's Baked Original|1 oz|28|120|2|23|2|2|135|snack
+Ruffles Original|1 oz|28|160|2|14|10|1|160|snack
+Cheetos Crunchy|1 oz|28|160|2|15|10|0|250|snack
+Cheetos Flamin' Hot|1 oz|28|170|2|15|11|1|250|snack
+Fritos Original|1 oz|28|160|2|16|10|1|170|snack
+Takis Fuego|1 oz|28|140|2|17|8|1|390|snack
+Sun Chips Harvest Cheddar|1 oz|28|140|2|19|6|2|160|snack
+Tostitos Restaurant Style|7 chips|28|140|2|19|7|1|115|snack
+Goldfish Cheddar|55 pieces|30|140|3|20|5|1|250|snack
+Cheez-It Original|27 crackers|30|150|3|17|8|1|230|snack
+Smartfood White Cheddar Popcorn|1 3/4 cups|28|160|3|14|10|2|290|snack
+SkinnyPop Original|3 3/4 cups|28|150|2|15|10|3|75|snack
+Butterkist Sweet Popcorn|1 bag|30|128|0.8|23|4|1.7|5|snack
+Butterkist Toffee Popcorn|1 bag|35|150|0.7|28|4|1|60|snack
+Propercorn Sweet & Salty|1 bag|20|100|1.5|13|4.6|2.3|80|snack
+Propercorn Lightly Sea Salted|1 bag|20|96|2|11|5|2.6|110|snack
+Metcalfe's Skinny Sweet & Salty Popcorn|1 bag|25|117|2|16|5|3.5|90|snack
+Popchips Sea Salt|1 bag|23|95|1.4|15|3|0.8|160|snack
+PopChips BBQ|1 bag|23|96|1.6|15|3.2|0.9|200|snack
+Pom-Bear Original|1 bag|19|99|0.6|11|5.8|0.6|110|snack
+Snack a Jacks Salt & Vinegar|1 bag|22|90|1.7|17|1.5|0.6|240|snack
+Snack a Jacks Sweet Chilli|1 bag|22|90|1.8|17|1.6|0.7|200|snack
+Ryvita Thins Sweet Chilli|1 bag|24|97|3.9|15|1.7|2.8|170|snack
+Pretzels (Penn State Original)|1 bag|30|115|3|21|2|1|500|snack
+Snyder's Pretzel Pieces Honey Mustard|1/3 cup|28|140|2|19|7|1|260|snack
+Rold Gold Tiny Twists|17 pretzels|28|110|3|23|0|1|450|snack
+Bombay mix|1 handful|30|150|5|12|9|2|150|snack
+Wasabi peas|1 handful|30|125|4|20|3|2|100|snack
+Seaweed snacks (itsu)|1 pack|5|28|1|0.6|2.3|0.3|40|snack
+Chickpea puffs (Hippeas)|1 bag|22|90|3|13|3|2.3|140|snack
+Eat Real Hummus Chips|1 bag|45|225|3|26|12|2|300|snack
+Protein crisps (Myprotein Pop Rolls)|1 bag|25|94|15|6|1.3|0.7|340|snack
+Protein Puffs (Pro Puffs / PEP)|1 bag|30|116|19|5|1.5|1|300|snack
+Wilde Protein Chips|1 bag|28|170|10|5|11|0|300|snack
+Tortilla chips (Old El Paso)|1 handful|30|150|2|19|7|1.5|130|snack
+Tortilla chips + salsa|1 bowl|60|200|3|26|9|2.5|400|snack
+Nachos with cheese|1 portion|200|560|14|58|31|5|900|snack
+Cadbury Dairy Milk (standard bar)|1 bar|45|240|3.4|26|13.5|1|35|sweet
+Cadbury Dairy Milk Chunky|1 bar|49|260|3.7|28|14.6|1.1|40|sweet
+Cadbury Dairy Milk Fruit & Nut|1 bar|49|245|3.8|28|12.8|1.2|30|sweet
+Cadbury Dairy Milk Whole Nut|1 bar|45|249|4.2|23|15.7|1.2|25|sweet
+Cadbury Dairy Milk Caramel|1 bar|45|220|2.5|28|11|0.5|60|sweet
+Cadbury Dairy Milk Oreo|1 bar|41|222|2.6|24|13|0.7|90|sweet
+Cadbury Dairy Milk Buttons|1 bag|30|158|2.2|17|9|0.6|25|sweet
+Cadbury Dairy Milk (2 squares)|2 squares|8|42|0.6|4.6|2.4|0.2|5|sweet
+Cadbury Freddo Caramel|1 bar|19.5|98|1|12|4.8|0.2|20|sweet
+Cadbury Twirl|1 bar|43|229|3.3|24|13|0.8|30|sweet
+Cadbury Flake|1 bar|32|170|2.5|18|9.8|0.9|30|sweet
+Cadbury Crunchie|1 bar|40|186|1.6|29|7.2|0.5|50|sweet
+Cadbury Wispa|1 bar|36|196|2.6|20|12|0.8|20|sweet
+Cadbury Boost|1 bar|48.5|255|2.7|31|13|1|80|sweet
+Cadbury Double Decker|1 bar|54.5|250|2.4|37|10|0.6|60|sweet
+Cadbury Picnic|1 bar|48|235|4|29|11|1.6|90|sweet
+Cadbury Starbar|1 bar|49|260|5.5|26|15|1.6|90|sweet
+Cadbury Moro|1 bar|51|240|2.4|35|10|0.6|80|sweet
+Cadbury Turkish Delight|1 bar|51|190|0.9|36|4.7|0.6|20|sweet
+Cadbury Fudge|1 bar|25.5|113|0.8|18|4.3|0.2|40|sweet
+Cadbury Timeout|1 bar|21.2|111|1.4|13|5.8|0.6|30|sweet
+Cadbury Mini Eggs|1 small bag|38|188|2.2|26|8|0.6|30|sweet
+Cadbury Creme Egg|1 egg|40|177|1.3|28|6.2|0.2|30|sweet
+Cadbury Heroes|5 pieces|50|250|3|31|12|1|60|sweet
+Cadbury Roses|5 chocolates|45|225|2.2|28|11|0.7|50|sweet
+Cadbury Fingers|4 fingers|21|108|1.4|13|5.6|0.4|50|sweet
+Cadbury Mini Rolls|1 roll|27|119|1.4|16|5.6|0.4|40|sweet
+Cadbury Hot Chocolate (with semi milk)|1 mug|250|200|9|29|6|1|130|drink
+Galaxy Smooth Milk|1 bar|42|229|3.1|24|13|0.6|40|sweet
+Galaxy Caramel|1 bar|48|240|2.6|29|12|0.4|70|sweet
+Galaxy Ripple|1 bar|33|178|2.4|19|10|0.4|30|sweet
+Galaxy Minstrels|1 bag|42|204|2|28|9|0.4|30|sweet
+Maltesers|1 bag|37|187|3.3|23|9.2|0.3|60|sweet
+Maltesers Teasers|1 bar|35|185|2.6|20|10|0.7|60|sweet
+Mars Bar|1 bar|51|228|2.2|35|8.5|0.5|80|sweet
+Snickers|1 bar|48|245|4.5|29|12|1.1|120|sweet
+Twix|1 pack (2 fingers)|50|250|2.4|32|12|0.8|80|sweet
+Bounty|1 pack (2 bars)|57|278|2.1|33|15|2|40|sweet
+Milky Way|1 bar|21.5|97|0.8|15|3.6|0.2|30|sweet
+Topic|1 bar|47|234|3.1|28|12|0.8|50|sweet
+M&M's Peanut|1 bag|45|230|4.3|27|11|1.3|20|sweet
+M&M's Chocolate|1 bag|45|218|2.1|31|9.4|0.8|20|sweet
+Revels|1 bag|35|170|2|23|8|0.5|30|sweet
+Skittles|1 bag|45|182|0|41|2|0|5|sweet
+Starburst|1 pack|45|182|0|37|3.4|0|5|sweet
+Nestlé KitKat 2 Finger|1 bar|20.7|106|1.5|13|5.3|0.4|20|sweet
+Nestlé KitKat 4 Finger|1 bar|41.5|213|2.9|26|11|0.9|40|sweet
+Nestlé KitKat Chunky|1 bar|40|207|2.4|25|11|0.6|40|sweet
+Nestlé Aero Milk|1 bar|36|193|2.4|21|11|0.6|30|sweet
+Nestlé Yorkie|1 bar|46|245|3.2|26|14|0.6|40|sweet
+Nestlé Lion Bar|1 bar|42|210|2.6|27|10|0.6|60|sweet
+Nestlé Milkybar|1 bar|25|136|1.9|14|8|0|30|sweet
+Nestlé Smarties|1 tube|38|179|1.7|27|7|0.6|10|sweet
+Nestlé Rolo|1 tube|52|247|1.9|35|11|0.3|70|sweet
+Nestlé Toffee Crisp|1 bar|38|196|1.6|23|11|0.6|80|sweet
+Nestlé Munchies|1 tube|52|260|2.5|34|12|0.5|80|sweet
+Terry's Chocolate Orange (4 segments)|4 segments|35|186|2.5|20|10|0.9|10|sweet
+Toblerone (small)|1 bar|35|186|1.9|21|10|0.6|20|sweet
+Lindt Lindor Milk Truffle|3 truffles|36|222|1.7|16|17|0.5|20|sweet
+Lindt Excellence 85%|2 squares|20|116|2.5|3.8|9.8|3|5|sweet
+Lindt Excellence 70%|2 squares|20|113|1.9|6.8|8.2|2.4|5|sweet
+Green & Black's Organic 85% Dark|2 squares|20|126|2|3.4|10.6|3|5|sweet
+Ferrero Rocher|3 pieces|37.5|225|3|17|16|1.6|20|sweet
+Kinder Bueno|1 pack (2 bars)|43|246|3.9|21|16|0.8|60|sweet
+Kinder Chocolate bar|1 bar|12.5|71|1.1|6.7|4.3|0|20|sweet
+Kinder Surprise|1 egg|20|110|1.7|10|7|0|30|sweet
+Kinder Joy|1 egg|20|110|1.6|11|6.5|0.5|40|sweet
+Hershey's Milk Chocolate Bar|1 bar|43|210|3|26|13|1|35|sweet
+Hershey's Kisses|9 pieces|41|200|3|25|12|1|35|sweet
+Reese's Peanut Butter Cups|1 pack (2 cups)|42|210|5|24|13|2|150|sweet
+Reese's Pieces|1 pack|43|210|5|26|10|1|80|sweet
+Reese's Big Cup|1 cup|39|210|5|20|13|1|130|sweet
+Butterfinger|1 bar|54|250|3|39|10|1|100|sweet
+3 Musketeers|1 bar|54|240|1.5|42|7|1|90|sweet
+Baby Ruth|1 bar|53|250|4|34|12|1|110|sweet
+PayDay|1 bar|52|240|7|27|13|2|200|sweet
+Almond Joy|1 pack|45|220|2|26|13|2|60|sweet
+York Peppermint Pattie|1 pattie|39|140|1|31|3|0|10|sweet
+Haribo Starmix|1 bag (small)|16|55|1|12|0.1|0|5|sweet
+Haribo Tangfastics|1 bag (sharing)|160|550|10|125|0.4|0.8|80|sweet
+Haribo Goldbears|1 serving|30|100|2|23|0.2|0|5|sweet
+Maynards Bassetts Wine Gums|1 serving|30|98|1.9|22|0.1|0|10|sweet
+Maynards Bassetts Jelly Babies|5 sweets|30|100|1.4|23|0|0|10|sweet
+Fruit Pastilles (tube)|1 tube|40|140|1.7|33|0|0|20|sweet
+Fruit Gums (Rowntree's)|1 tube|48|170|2|39|0|0|20|sweet
+Percy Pigs (M&S)|1/4 bag|42|140|2.5|33|0|0|10|sweet
+Swizzels Squashies|1 bag|45|156|1.4|36|0.1|0|10|sweet
+Sour Patch Kids|12 pieces|30|110|0|27|0|0|20|sweet
+Twizzlers Strawberry|4 twists|45|160|1|36|1|0|135|sweet
+Swedish Fish|19 pieces|40|140|0|36|0|0|25|sweet
+Gummy bears, low sugar (Smart Sweets)|1 bag|50|90|0|36|0|28|10|sweet
+Candy Kittens|1/4 bag|30|100|1.5|23|0|0|10|sweet
+Love Hearts|1 roll|39|150|0|38|0|0|5|sweet
+Polo mints|1 tube|34|134|0|33|0|0|5|sweet
+Chewing gum (sugar free)|2 pieces|3|5|0|2|0|0|0|sweet
+Marshmallows|5 marshmallows|35|115|1|28|0|0|30|sweet
+Fudge (Irish butter fudge)|2 pieces|30|135|0.6|23|4.6|0|50|sweet
+Toffee (Werther's Original)|3 sweets|15|58|0|11|1.4|0|20|sweet
+Bassetts Liquorice Allsorts|1 serving|40|140|1.2|31|1.6|0.5|30|sweet
+McVitie's Digestive|2 biscuits|30|142|2.1|19|6.3|1.1|130|sweet
+McVitie's Chocolate Digestive (milk)|2 biscuits|33.4|166|2.2|21|8|0.9|110|sweet
+McVitie's Light Digestive|2 biscuits|30|132|2.2|20|4.7|1.2|130|sweet
+McVitie's Hobnobs|2 biscuits|29.4|142|2|18|6.5|1.5|110|sweet
+McVitie's Chocolate Hobnobs|2 biscuits|38|185|2.5|23|9|1.6|100|sweet
+McVitie's Rich Tea|3 biscuits|25|113|1.8|18|3.8|0.7|80|sweet
+McVitie's Jaffa Cakes|3 cakes|36.6|139|1.6|26|3|0.7|40|sweet
+McVitie's Penguin|1 bar|24.6|127|1.3|15|6.7|0.5|50|sweet
+McVitie's Club Orange|1 bar|22|113|1.1|14|5.8|0.5|50|sweet
+McVitie's Gold bar|1 bar|21|108|1|13|5.7|0.3|50|sweet
+McVitie's Ginger Nuts|2 biscuits|20|93|1|15|3.2|0.4|70|sweet
+McVitie's Breakaway|1 bar|19|98|1.2|12|5|0.6|40|sweet
+Jacob's Mikado|2 biscuits|26|112|1|18|4|0.5|30|sweet
+Jacob's Kimberley|2 biscuits|30|130|1.2|22|4|0.5|30|sweet
+Jacob's Fig Rolls|2 biscuits|38|140|1.5|26|3.2|1.2|60|sweet
+Jacob's Coconut Creams|2 biscuits|27|135|1.2|17|7|0.6|50|sweet
+Jacob's USA Assortment|3 biscuits|35|180|2|22|9|0.7|80|sweet
+Jacob's Club Milk|1 bar|22|114|1.3|14|5.8|0.5|40|sweet
+Jacob's Elite|1 bar|18|96|0.9|11|5.3|0.3|20|sweet
+Goodies Jambons|2 biscuits|28|135|1.5|19|6|0.5|50|sweet
+Bourbon Creams|2 biscuits|25|120|1.3|17|5.3|0.6|60|sweet
+Custard Creams|2 biscuits|25|125|1.4|17|5.6|0.4|60|sweet
+Oreo|3 cookies|34|160|1.6|24|6.6|0.9|120|sweet
+Oreo Double Stuf|2 cookies|29|140|1|21|7|0|95|sweet
+Chips Ahoy! Original|3 cookies|33|160|2|22|8|1|110|sweet
+Lotus Biscoff|2 biscuits|15|73|0.7|11|2.9|0.2|50|sweet
+Maryland Choc Chip Cookies|2 cookies|21|104|1.2|14|5|0.5|60|sweet
+Fox's Crunch Creams|2 biscuits|27|133|1.4|18|6.3|0.6|60|sweet
+Tunnock's Teacake|1 teacake|24|106|1.1|16|4.4|0.5|20|sweet
+Tunnock's Caramel Wafer|1 bar|26|119|1.2|17|5.4|0.4|40|sweet
+Viscount biscuit|1 biscuit|14|73|0.6|9|4|0.2|30|sweet
+Shortbread (Walkers)|2 fingers|36|190|1.9|21|11|0.7|80|sweet
+Nature Valley Biscuit Bites|1 pack|25|120|2|16|5.5|1|70|sweet
+Fig Newtons|2 cookies|31|100|1|21|2|1|100|sweet
+Nutter Butter|2 cookies|26|130|3|17|5|1|110|sweet
+Little Debbie Oatmeal Creme Pie|1 pie|38|170|1|26|7|1|160|sweet
+Hostess Twinkies|2 cakes|77|270|2|46|9|0|360|sweet
+Krispy Kreme Original Glazed|1 doughnut|49|190|3|22|11|1|85|sweet
+Krispy Kreme Chocolate Iced Glazed|1 doughnut|63|240|3|33|11|1|100|sweet
+Doughnut, jam (supermarket)|1 doughnut|70|250|4|33|11|1.2|200|sweet
+Brownie (chocolate)|1 square|60|260|3|33|13|1.5|120|sweet
+Millionaire's shortbread|1 square|60|300|2.6|36|16|0.6|130|sweet
+Chocolate muffin (coffee shop)|1 muffin|130|530|7|62|29|2.5|400|sweet
+Carrot cake (slice)|1 slice|110|420|4|50|23|1.5|330|sweet
+Victoria sponge (slice)|1 slice|75|300|3.2|40|14|0.6|200|sweet
+Chocolate cake (slice)|1 slice|95|380|4.5|45|20|2|330|sweet
+Banana bread (slice)|1 slice|80|260|3.5|39|10|1.3|240|sweet
+Apple tart / pie (slice)|1 slice|120|320|3|42|15|1.6|240|sweet
+Mince pie|1 pie|55|220|2|33|9|1|100|sweet
+Christmas pudding|1 portion|100|300|3.5|55|7|2.5|150|sweet
+Tiramisu|1 portion|100|280|5|30|15|0.5|60|sweet
+Sticky toffee pudding|1 portion|120|420|4|62|18|1|380|sweet
+Crumble, apple (with custard)|1 portion|200|380|4|60|14|2.5|150|sweet
+Jelly, sugar free (Hartley's)|1 pot|175|9|0.3|0.5|0|0|30|sweet
+Ben & Jerry's Cookie Dough|1/4 tub (100 ml)|108|270|3.9|32|14|0.5|60|sweet
+Ben & Jerry's Chocolate Fudge Brownie|1/4 tub|103|260|4.3|32|12|1.6|50|sweet
+Ben & Jerry's Phish Food|1/4 tub|103|260|3.5|36|11|1|60|sweet
+Ben & Jerry's Half Baked|1/4 tub|103|270|4|33|13|1|70|sweet
+Häagen-Dazs Vanilla|1/4 tub|93|230|4|20|15|0|50|sweet
+Häagen-Dazs Salted Caramel|1/4 tub|95|250|3.6|27|14|0|90|sweet
+Halo Top Vanilla Bean|1/4 tub (1/2 cup)|64|70|5|14|2|3|80|sweet
+Halo Top Chocolate|1/4 tub|64|70|5|13|2.5|3|80|sweet
+Halo Top Peanut Butter Cup|1/4 tub|64|90|5|14|3|3|100|sweet
+Oppo Brothers Salted Caramel|1/4 tub|72|80|3.6|11|2.5|4|60|sweet
+Breyers CarbSmart Vanilla|1/2 cup|58|90|2|10|5|4|40|sweet
+Magnum Classic|1 stick|79|260|3.4|25|16|0.6|30|sweet
+Magnum Almond|1 stick|79|270|4|25|17|1|30|sweet
+Magnum White|1 stick|79|260|3.4|27|15|0|40|sweet
+Magnum Mini Classic|1 stick|42|140|1.8|13|9|0.4|20|sweet
+Cornetto Classico|1 cone|75|210|3|26|11|0.6|50|sweet
+Solero Exotic|1 stick|68|94|1.2|17|2.4|0.4|20|sweet
+Twister (Wall's)|1 lolly|57|73|0.4|14|1.5|0|10|sweet
+Feast (Wall's)|1 stick|70|260|3|25|16|0.7|40|sweet
+Calippo Orange|1 lolly|105|92|0|23|0|0|10|sweet
+Loop the Loop|1 lolly|46|50|0|12|0|0|5|sweet
+HB Hunky Dory / Brunch ice cream|1 stick|60|170|2|20|9|0.5|40|sweet
+HB Choc Ice|1 bar|47|140|1.3|12|10|0.4|20|sweet
+HB HB Golden Vanilla (block)|1 slice|60|110|2|14|5|0|40|sweet
+Carte d'Or Vanilla|2 scoops|50|100|1.5|12|5|0|30|sweet
+Soft serve 99 / 99 Flake|1 cone|120|210|4|30|9|0.5|90|sweet
+Frozen yogurt (Yo! / Menchies)|1 cup|150|200|5|38|3|0|100|sweet
+Ben & Jerry's Moo-phoria Light|1/2 cup|73|140|4|25|3|2|50|sweet
+Sorbet (lemon)|1 scoop|70|90|0.1|23|0|0|10|sweet
+Mochi ice cream (Little Moons)|2 pieces|64|170|2.5|27|6|0.4|20|sweet
+Chocolate covered rice cake (Kallo)|1 cake|11|56|0.7|6.7|3|0.4|10|sweet
+Biscoff ice cream sandwich|1 sandwich|70|260|3|33|13|0.8|130|sweet`);
+/* EXTENDED BRAND DATABASE (part 3): drinks, coffee chains, alcohol, fast food, restaurants, ready meals, sauces */
+FOOD_X.push(`Coca-Cola Original (500 ml)|1 bottle|500|210|0|53|0|0|20|drink
+Coca-Cola Zero Sugar|1 can|330|1|0|0|0|0|20|drink
+Diet Coke|1 can|330|1|0|0|0|0|20|drink
+Coca-Cola Cherry|1 can|330|145|0|37|0|0|20|drink
+Pepsi|1 can|330|145|0|37|0|0|20|drink
+Pepsi Max|1 can|330|1|0|0|0|0|20|drink
+Fanta Orange|1 can|330|63|0|15|0|0|20|drink
+Fanta Orange Zero|1 can|330|10|0|1.6|0|0|20|drink
+Sprite|1 can|330|66|0|15|0|0|20|drink
+Sprite Zero|1 can|330|3|0|0|0|0|20|drink
+7UP Free|1 can|330|4|0|0|0|0|20|drink
+Dr Pepper|1 can|330|86|0|21|0|0|20|drink
+Dr Pepper Zero|1 can|330|3|0|0|0|0|20|drink
+Mountain Dew|1 can|355|170|0|46|0|0|60|drink
+Club Orange|1 can|330|150|0|37|0|0|20|drink
+Club Orange Zero|1 can|330|10|0|1.5|0|0|20|drink
+Club Lemon|1 can|330|140|0|35|0|0|20|drink
+Lilt|1 can|330|20|0|4|0|0|20|drink
+Irn-Bru|1 can|330|66|0|16|0|0|20|drink
+Irn-Bru Xtra|1 can|330|4|0|0.5|0|0|20|drink
+Lucozade Energy Original|1 bottle|380|171|0|42|0|0|40|drink
+Lucozade Energy Zero|1 bottle|500|10|0|1|0|0|50|drink
+Lucozade Sport Orange|1 bottle|500|140|0|33|0|0|250|drink
+Lucozade Alert|1 can|500|10|0|1|0|0|50|drink
+Gatorade Cool Blue|1 bottle|591|140|0|36|0|0|270|drink
+Gatorade Zero|1 bottle|591|10|0|1|0|0|270|drink
+Powerade Mountain Blast|1 bottle|500|80|0|19|0|0|150|drink
+Powerade Zero|1 bottle|500|5|0|0|0|0|150|drink
+Prime Hydration|1 bottle|500|20|0|5|0|0|10|drink
+Prime Energy|1 can|355|10|0|2|0|0|60|drink
+BodyArmor Sport Drink|1 bottle|473|120|0|30|0|0|40|drink
+Red Bull Energy|1 can|250|112|0|28|0|0|100|drink
+Red Bull Sugarfree|1 can|250|8|0|0|0|0|100|drink
+Red Bull Energy (large)|1 can|473|212|0|52|0|0|190|drink
+Monster Energy Original|1 can|500|240|0|56|0|0|370|drink
+Monster Ultra White|1 can|500|10|0|1.5|0|0|370|drink
+Monster Ultra Paradise|1 can|500|10|0|2|0|0|370|drink
+Monster Juiced Mango Loco|1 can|500|230|0|55|0|0|200|drink
+Monster Rehab Lemonade|1 can|500|90|0|22|0|0|300|drink
+Celsius Energy|1 can|355|10|0|2|0|0|0|drink
+Reign Total Body Fuel|1 can|473|10|0|3|0|0|200|drink
+Ghost Energy|1 can|473|10|0|3|0|0|200|drink
+Rockstar Original|1 can|500|230|0|56|0|0|150|drink
+Boost Energy (Original)|1 can|250|115|0|28|0|0|80|drink
+Emerge energy drink|1 can|250|50|0|11|0|0|60|drink
+Relentless Original|1 can|500|230|0|54|0|0|150|drink
+Tropicana Orange Juice|1 glass|250|115|1.8|25|0|1|5|drink
+Tropicana Pure Premium (US)|1 cup|240|110|2|26|0|0|0|drink
+Innocent Orange Juice|1 glass|250|115|1.8|25|0|1|5|drink
+Innocent Smoothie Strawberry & Banana|1 bottle|250|140|1.5|32|0.3|2.5|10|drink
+Innocent Super Smoothie Energise|1 bottle|360|220|2|46|1|2|20|drink
+Naked Green Machine|1 bottle|450|270|3|63|0|1|40|drink
+Apple juice|1 glass|250|115|0.2|28|0|0|5|drink
+Cranberry juice drink (Ocean Spray)|1 glass|250|120|0|30|0|0|10|drink
+Pineapple juice|1 glass|250|130|0.9|32|0|0.5|5|drink
+Tomato juice|1 glass|250|45|2|8|0|1.5|500|drink
+Coconut water (Vita Coco)|1 carton|330|63|0|15|0|0|150|drink
+Ribena|1 bottle|500|200|0|50|0|0|10|drink
+Ribena Light|1 bottle|500|15|0|3|0|0|10|drink
+MiWadi Orange (diluted)|1 glass|250|5|0|1|0|0|10|drink
+Robinsons Squash No Added Sugar (diluted)|1 glass|250|5|0|0.5|0|0|10|drink
+Capri-Sun|1 pouch|200|90|0|21|0|0|5|drink
+Fruit Shoot Hydro|1 bottle|350|5|0|0.5|0|0|10|drink
+Volvic Touch of Fruit Strawberry|1 bottle|500|100|0|24|0|0|5|drink
+Robinsons Fruit Shoot|1 bottle|200|10|0|2|0|0|10|drink
+Ballygowan Sparkling (flavoured)|1 bottle|500|5|0|1|0|0|10|drink
+LaCroix sparkling water|1 can|355|0|0|0|0|0|0|drink
+San Pellegrino Limonata|1 can|330|155|0|36|0|0|10|drink
+San Pellegrino Aranciata Zero|1 can|330|20|0|4|0|0|10|drink
+Schweppes Tonic|1 bottle|200|50|0|12|0|0|20|drink
+Fever-Tree Light Tonic|1 bottle|200|30|0|7|0|0|20|drink
+Ginger beer (Old Jamaica)|1 can|330|155|0|38|0|0|20|drink
+Kombucha (Remedy / Synergy)|1 can|250|10|0|2|0|0|10|drink
+Kombucha, GT's Synergy (US)|1 bottle|480|60|0|14|0|0|20|drink
+Iced tea, Lipton Lemon|1 bottle|500|95|0|23|0|0|50|drink
+Arizona Green Tea with Honey|1 can|680|210|0|51|0|0|20|drink
+Snapple Peach Tea|1 bottle|473|150|0|36|0|0|10|drink
+Tea with semi milk (no sugar)|1 mug|250|20|1.2|1.6|0.6|0|15|drink
+Tea with semi milk & 1 sugar|1 mug|250|36|1.2|5.6|0.6|0|15|drink
+Barry's Tea / Lyons with dash of milk|1 mug|250|15|0.8|1.2|0.5|0|10|drink
+Green tea|1 mug|250|2|0|0|0|0|0|drink
+Matcha latte (oat milk)|1 regular|350|160|3|23|6|1.5|150|drink
+Chai latte (Starbucks Grande)|1 grande|473|240|8|45|4.5|0|115|drink
+Instant coffee with milk|1 mug|250|20|1.2|1.6|0.6|0|15|drink
+Espresso|1 shot|30|1|0.1|0|0|0|5|drink
+Americano|1 regular|350|10|0.6|1.5|0|0|10|drink
+Flat white (whole milk)|1 regular|220|110|6|9|6|0|80|drink
+Flat white (oat milk)|1 regular|220|105|1.5|11|6|1|90|drink
+Cappuccino (semi milk)|1 regular|300|100|7|9|3.5|0|90|drink
+Latte (skimmed milk)|1 regular|350|105|10|14|0.3|0|120|drink
+Latte (semi milk)|1 regular|350|150|10|14|6|0|120|drink
+Latte (oat milk)|1 regular|350|170|2.5|20|8|1.5|150|drink
+Mocha (whole milk, cream)|1 regular|350|330|10|36|17|2|150|drink
+Hot chocolate (whole milk, cream)|1 regular|350|380|12|45|17|2|200|drink
+Starbucks Caffè Latte (Grande, 2%)|1 grande|473|190|13|19|7|0|170|drink
+Starbucks Caramel Macchiato (Grande)|1 grande|473|250|10|35|7|0|150|drink
+Starbucks Vanilla Latte (Grande)|1 grande|473|250|12|37|6|0|150|drink
+Starbucks Iced Caramel Macchiato (Grande)|1 grande|473|250|10|37|7|0|150|drink
+Starbucks Pumpkin Spice Latte (Grande)|1 grande|473|390|14|52|14|0|240|drink
+Starbucks Java Chip Frappuccino (Grande)|1 grande|473|440|6|66|18|2|260|drink
+Starbucks Caramel Frappuccino (Grande)|1 grande|473|380|5|55|16|0|230|drink
+Starbucks Pink Drink (Grande)|1 grande|473|140|1|27|2.5|1|65|drink
+Starbucks Cold Brew (Grande, black)|1 grande|473|5|0|0|0|0|15|drink
+Starbucks Protein Cold Foam Cold Brew|1 grande|473|250|17|22|10|0|160|drink
+Starbucks Mocha (Grande)|1 grande|473|370|13|43|15|4|150|drink
+Starbucks White Chocolate Mocha (Grande)|1 grande|473|430|15|53|18|0|260|drink
+Starbucks Butter Croissant|1 croissant|68|260|5|32|13|1|320|bfast
+Starbucks Bacon, Gouda & Egg Sandwich|1 sandwich|130|360|18|34|17|1|800|bfast
+Starbucks Spinach Feta Wrap|1 wrap|156|290|20|34|8|3|840|bfast
+Starbucks Egg Bites Bacon & Gruyère|2 bites|130|300|19|9|20|0|680|bfast
+Starbucks Egg White & Red Pepper Egg Bites|2 bites|130|170|12|11|8|0|470|bfast
+Starbucks Cake Pop Birthday|1 cake pop|43|170|1|23|8|0|80|sweet
+Starbucks Blueberry Muffin|1 muffin|113|360|5|52|15|1|270|bfast
+Starbucks Classic Oatmeal|1 bowl|245|160|5|28|2.5|4|125|bfast
+Starbucks Protein Box Eggs & Cheese|1 box|220|470|24|40|25|5|590|ready
+Costa Flat White (Medio)|1 medio|300|141|9|12|6|0|110|drink
+Costa Latte (Medio, semi)|1 medio|400|170|11|17|6|0|140|drink
+Costa Cappuccino (Medio)|1 medio|350|130|8|12|5|0|110|drink
+Costa Hot Chocolate (Medio)|1 medio|400|300|12|42|10|2|200|drink
+Costa Iced Latte (Medio)|1 medio|400|130|8|12|5|0|100|drink
+Costa Frostino Caramel|1 medio|400|370|5|60|12|0|200|drink
+Costa Ham & Cheese Toastie|1 toastie|180|420|25|42|16|2|1500|ready
+Costa Chicken Pesto Panini|1 panini|200|480|31|50|17|3|1100|ready
+Costa Bacon Roll|1 roll|130|370|19|39|15|2|1300|bfast
+Costa All Day Breakfast Sandwich|1 sandwich|230|560|25|46|29|3|1400|ready
+Costa Blueberry Muffin|1 muffin|130|460|6|59|22|1.5|380|bfast
+Insomnia Latte (Regular)|1 regular|350|150|9|14|6|0|120|drink
+Insomnia Breakfast Roll|1 roll|300|780|35|65|40|3|2200|bfast
+Insomnia Chicken & Stuffing Toastie|1 toastie|200|480|28|50|17|3|1300|ready
+Butlers Hot Chocolate|1 regular|350|330|11|42|13|2|150|drink
+Dunkin' Glazed Donut|1 donut|71|240|3|33|11|1|270|sweet
+Dunkin' Boston Kreme|1 donut|85|270|4|37|12|1|280|sweet
+Dunkin' Munchkins Glazed|5 pieces|70|270|3|35|13|1|260|sweet
+Dunkin' Iced Coffee (Medium, cream & sugar)|1 medium|680|260|3|43|8|0|90|drink
+Dunkin' Sausage Egg & Cheese Croissant|1 sandwich|170|700|22|36|52|1|1250|bfast
+Dunkin' Wake-Up Wrap Egg & Cheese|1 wrap|90|190|8|14|11|0|500|bfast
+Tim Hortons Double Double (Medium)|1 medium|414|230|4|28|12|0|60|drink
+Tim Hortons Timbits Assorted|5 timbits|80|300|3|39|14|1|270|sweet
+Tim Hortons Iced Capp (Medium)|1 medium|470|360|4|50|16|0|80|drink
+Pret Chicken Caesar & Bacon Baguette|1 baguette|265|620|37|58|26|3|1500|ready
+Pret Tuna Mayo Baguette|1 baguette|240|560|25|59|24|3|1100|ready
+Pret Egg Mayo & Cress Sandwich|1 sandwich|190|340|15|33|17|3|650|ready
+Pret Chicken Avocado Sandwich|1 sandwich|220|470|28|39|22|5|850|ready
+Pret Super Greens Protein Pot|1 pot|180|240|17|10|14|5|400|ready
+Pret Porridge|1 pot|300|260|10|38|7|4|100|bfast
+Pret Chocolate Croissant|1 croissant|90|380|7|38|22|2|240|bfast
+Pret Love Bar|1 bar|60|270|4|34|13|2|60|sweet
+Leon Chicken Super Food Salad|1 box|360|440|31|23|23|7|800|ready
+Leon Chicken Wrap|1 wrap|270|500|30|50|19|5|1100|ready
+Itsu Salmon & Avocado Sushi Box|1 box|240|420|17|58|13|3|800|ready
+Itsu Chicken Gyoza (5)|5 gyoza|100|210|9|29|6|2|600|ready
+Itsu Miso Soup|1 cup|250|40|3|4|1.5|1|900|ready
+Wasabi Chicken Katsu Curry|1 regular|450|700|28|105|17|4|1100|rest
+Greggs Sausage Roll|1 roll|108|327|8.6|23|22|1.5|660|fast
+Greggs Vegan Sausage Roll|1 roll|97|312|12|25|18|3|720|fast
+Greggs Steak Bake|1 bake|147|408|14|32|25|2|860|fast
+Greggs Chicken Bake|1 bake|154|441|14|35|27|1.5|820|fast
+Greggs Sausage, Bean & Cheese Melt|1 melt|143|431|12|32|28|2|1000|fast
+Greggs Yum Yum|1 yum yum|77|300|3.5|36|16|1|200|sweet
+Greggs Glazed Ring Doughnut|1 doughnut|61|230|3.7|28|11|1|160|sweet
+Greggs Chicken Mayo Baguette|1 baguette|238|525|25|61|19|3|1100|ready
+Greggs Bacon Roll|1 roll|119|335|18|37|12|2|1200|bfast
+Greggs Ham & Cheese Toastie|1 toastie|160|420|22|40|18|2|1500|ready
+Greggs Pizza Slice (Pepperoni)|1 slice|120|370|14|38|17|2|850|fast
+Greggs Chicken Goujons|5 goujons|125|330|21|25|16|2|700|fast`);
+FOOD_X.push(`Guinness Draught (pint)|1 pint|568|210|1.7|18|0|0|20|alc
+Guinness Draught (can)|1 can|440|160|1.3|14|0|0|20|alc
+Smithwick's Red Ale (pint)|1 pint|568|215|2|20|0|0|20|alc
+Heineken (pint)|1 pint|568|227|2|20|0|0|20|alc
+Carlsberg (pint)|1 pint|568|210|2|18|0|0|20|alc
+Coors (pint)|1 pint|568|210|1.5|16|0|0|20|alc
+Coors Light (pint)|1 pint|568|165|1.4|9|0|0|20|alc
+Bulmers Original Cider (pint)|1 pint|568|240|0|23|0|0|20|alc
+Bulmers Light|1 bottle|500|130|0|8|0|0|20|alc
+Rockshore Lager (pint)|1 pint|568|222|2|17|0|0|20|alc
+Hop House 13 (pint)|1 pint|568|225|2|17|0|0|20|alc
+Stella Artois (pint)|1 pint|568|255|2.3|22|0|0|20|alc
+Corona Extra|1 bottle|330|148|1.2|14|0|0|10|alc
+Budweiser|1 bottle|330|135|1.4|11|0|0|10|alc
+Bud Light (US)|1 can|355|110|0.9|6.6|0|0|10|alc
+Michelob Ultra|1 bottle|355|95|0.6|2.6|0|0|10|alc
+Miller Lite|1 can|355|96|1|3.2|0|0|10|alc
+Modelo Especial|1 bottle|355|145|1.4|14|0|0|10|alc
+Peroni Nastro Azzurro|1 bottle|330|142|1.3|10|0|0|10|alc
+Peroni 0.0|1 bottle|330|73|0.7|17|0|0|10|alc
+Heineken Silver|1 bottle|330|98|1|5|0|0|10|alc
+Beavertown Neck Oil|1 can|330|140|1.5|11|0|0|10|alc
+BrewDog Punk IPA|1 can|330|160|1.6|13|0|0|10|alc
+Blue Moon Belgian White|1 bottle|355|170|2|14|0|0|10|alc
+Lucky Saint (alcohol free)|1 bottle|330|59|0.6|13|0|0|10|alc
+Rekorderlig Strawberry & Lime|1 bottle|500|240|0|33|0|0|10|alc
+Kopparberg Mixed Fruit|1 bottle|500|260|0|35|0|0|10|alc
+Orchard Thieves|1 can|500|225|0|25|0|0|10|alc
+Smirnoff Ice|1 bottle|275|190|0|26|0|0|10|alc
+WKD Blue|1 bottle|275|180|0|26|0|0|10|alc
+Truly Hard Seltzer|1 can|330|90|0|2|0|0|20|alc
+Jameson & ginger ale|1 drink|250|170|0|22|0|0|20|alc
+Jameson (single)|1 shot (35 ml)|35|78|0|0|0|0|0|alc
+Guinness (half pint)|1 glass|284|105|0.9|9|0|0|10|alc
+Aperol Spritz|1 glass|200|170|0|17|0|0|10|alc
+Pornstar martini|1 cocktail|200|250|0|22|0|0|10|alc
+Long Island iced tea|1 cocktail|300|300|0|33|0|0|10|alc
+Sangria|1 glass|200|190|0|20|0|0|10|alc
+Champagne|1 glass|125|95|0.2|1.8|0|0|5|alc
+Rosé wine (medium glass)|1 medium glass|175|130|0.2|4|0|0|5|alc
+Red wine (bottle)|1 bottle|750|640|0.5|19|0|0|30|alc
+White wine (bottle)|1 bottle|750|615|0.5|18|0|0|30|alc
+Port|1 glass|50|80|0|7|0|0|5|alc
+Tequila shot|1 shot|25|55|0|0|0|0|0|alc
+Sambuca shot|1 shot|25|85|0|9|0|0|0|alc
+Jägerbomb|1 drink|125|140|0|20|0|0|40|alc`);
+FOOD_X.push(`McDonald's Big Mac|1 burger|219|563|26|46|30|3|1000|fast
+McDonald's Quarter Pounder with Cheese|1 burger|202|520|31|42|26|3|1100|fast
+McDonald's Double Quarter Pounder with Cheese|1 burger|280|740|48|43|42|3|1350|fast
+McDonald's Cheeseburger|1 burger|118|300|15|31|12|1.5|720|fast
+McDonald's Double Cheeseburger|1 burger|165|445|26|32|23|2|1040|fast
+McDonald's Hamburger|1 burger|104|250|13|31|8|1.4|500|fast
+McDonald's McChicken Sandwich|1 sandwich|172|390|15|40|18|2|700|fast
+McDonald's McCrispy|1 sandwich|210|470|26|48|19|3|1100|fast
+McDonald's Spicy McCrispy|1 sandwich|210|530|27|51|24|3|1250|fast
+McDonald's Filet-O-Fish|1 sandwich|142|330|15|36|13|2|600|fast
+McDonald's Chicken Legend|1 wrap/burger|220|540|27|57|22|3|1100|fast
+McDonald's Grilled Chicken Salad|1 salad|300|130|22|6|2.5|3|600|fast
+McDonald's Chicken McNuggets (6)|6 nuggets|96|250|15|16|14|1|440|fast
+McDonald's Chicken McNuggets (9)|9 nuggets|144|380|23|24|21|1.6|660|fast
+McDonald's Chicken McNuggets (20)|20 nuggets|320|830|51|53|48|3.5|1460|fast
+McDonald's Fries (small)|1 small|80|230|2.7|29|11|2.6|170|fast
+McDonald's Fries (medium)|1 medium|114|337|3.4|43|17|3.8|250|fast
+McDonald's Fries (large)|1 large|150|444|4.6|56|22|5|330|fast
+McDonald's Sausage & Egg McMuffin|1 muffin|165|420|22|28|24|2|900|fast
+McDonald's Egg McMuffin|1 muffin|137|310|17|30|13|2|750|fast
+McDonald's Bacon Roll|1 roll|130|340|18|40|11|2|1300|fast
+McDonald's Hash Brown|1 hash brown|56|140|1.3|15|8.5|1.4|300|fast
+McDonald's Hotcakes & Syrup|1 portion|228|570|9|101|15|3|560|fast
+McDonald's Big Breakfast|1 meal|260|760|28|48|50|3|1500|fast
+McDonald's Oreo McFlurry (regular)|1 McFlurry|206|370|8|58|12|0.6|200|fast
+McDonald's Dairy Milk McFlurry|1 McFlurry|206|400|8|61|14|0.4|160|fast
+McDonald's Strawberry Milkshake (medium)|1 medium|400|420|10|70|10|0|220|fast
+McDonald's Apple Pie|1 pie|80|240|2|33|11|1.5|150|fast
+McDonald's Mozzarella Dippers (3)|3 dippers|60|195|9|16|10|1|400|fast
+McDonald's Coca-Cola (medium)|1 medium|400|170|0|42|0|0|10|fast
+McDonald's Latte (medium)|1 medium|354|150|10|14|6|0|130|fast
+Burger King Whopper|1 burger|270|660|28|50|39|3|980|fast
+Burger King Whopper with Cheese|1 burger|295|740|32|51|46|3|1340|fast
+Burger King Double Whopper|1 burger|354|920|48|50|59|3|1050|fast
+Burger King Bacon Double Cheeseburger|1 burger|170|490|29|30|28|1|1050|fast
+Burger King Chicken Royale|1 burger|216|580|25|50|31|3|1000|fast
+Burger King Original Chicken Sandwich|1 sandwich|204|670|25|51|40|3|1170|fast
+Burger King Chicken Nuggets (9)|9 nuggets|135|370|20|23|22|2|710|fast
+Burger King Fries (medium)|1 medium|116|370|4|51|17|4|570|fast
+Burger King Onion Rings (medium)|1 medium|91|320|4|38|17|3|700|fast
+Burger King Plant-based Whopper|1 burger|270|630|19|58|35|5|1080|fast
+KFC Original Recipe Chicken Breast|1 piece|160|390|39|11|21|1|1190|fast
+KFC Original Recipe Drumstick|1 piece|65|130|12|4|8|0|430|fast
+KFC Original Recipe Thigh|1 piece|125|280|19|8|19|0|910|fast
+KFC Zinger Burger|1 burger|204|450|25|48|17|3|1100|fast
+KFC Fillet Burger|1 burger|210|440|26|46|16|2|1050|fast
+KFC Tower Burger|1 burger|270|620|31|58|28|4|1600|fast
+KFC Popcorn Chicken (regular)|1 regular|114|285|17|17|16|1|880|fast
+KFC Mini Fillets (3)|3 fillets|120|265|26|14|11|1|740|fast
+KFC Twister Wrap|1 wrap|230|530|23|51|26|3|1300|fast
+KFC Fries (regular)|1 regular|114|250|3.5|33|11|3.5|400|fast
+KFC Gravy (regular)|1 regular|150|70|1.5|9|3|0.5|900|fast
+KFC Coleslaw (regular)|1 regular|110|150|0.9|8|12|1.5|220|fast
+KFC Corn on the Cob|1 cob|160|150|5|27|2.5|3|10|fast
+Subway 6-inch Chicken Teriyaki|1 sub|270|370|26|52|5|4|900|fast
+Subway 6-inch Italian B.M.T.|1 sub|230|410|20|45|16|3|1250|fast
+Subway 6-inch Meatball Marinara|1 sub|290|480|22|56|18|5|1100|fast
+Subway 6-inch Tuna|1 sub|240|470|20|43|24|3|700|fast
+Subway 6-inch Turkey Breast|1 sub|220|280|18|46|3.5|5|810|fast
+Subway 6-inch Chicken Tikka|1 sub|240|330|25|45|5|4|800|fast
+Subway 6-inch Steak & Cheese|1 sub|250|380|25|47|10|4|1000|fast
+Subway Footlong Chicken Breast|1 footlong|500|600|50|90|8|8|1600|fast
+Subway Cookie (choc chip)|1 cookie|45|210|2|29|10|1|140|fast
+Supermac's Snack Box|1 box|420|1030|51|74|58|5|2000|fast
+Supermac's Curry Chips|1 portion|400|720|9|90|34|8|1400|fast
+Supermac's Quarter Pounder|1 burger|240|560|30|42|30|3|1000|fast
+Supermac's Chicken Burger|1 burger|200|470|21|44|23|2|1000|fast
+Supermac's Garlic Cheese Chips|1 portion|400|900|22|86|50|7|1300|fast
+Supermac's Chicken Tenders (5)|5 tenders|180|440|35|24|22|2|1100|fast
+Abrakebabra Doner Kebab Wrap|1 wrap|400|900|40|70|50|4|2200|fast
+Apache Pizza Large Pepperoni|2 slices|200|550|24|60|23|3|1200|fast
+Chipper: Fish (battered cod)|1 fillet|200|450|30|20|28|1|300|fast
+Chipper: Chips (regular)|1 portion|300|600|8|80|28|7|60|fast
+Chipper: Battered sausage|1 sausage|120|330|12|20|23|1|900|fast
+Chipper: Spice bag|1 bag|450|1050|40|100|52|7|2500|fast
+Chipper: Burger and chips|1 meal|450|1100|35|110|58|8|1300|fast
+Chipper: Onion rings|1 portion|100|290|4|33|16|2|500|fast
+Chipper: Garlic mayo|1 pot|50|260|0.5|2|28|0|200|sauce
+Chipper: Curry sauce|1 pot|100|110|1.5|14|5|1.5|800|sauce
+Five Guys Cheeseburger|1 burger|303|840|47|40|55|2|1050|fast
+Five Guys Little Hamburger|1 burger|200|540|23|39|26|2|380|fast
+Five Guys Fries (regular)|1 regular|411|950|13|131|41|13|960|fast
+Five Guys Fries (little)|1 little|227|530|8|72|23|7|530|fast
+Five Guys Milkshake|1 shake|500|840|13|101|42|0|420|fast
+Wendy's Dave's Single|1 burger|274|590|29|39|34|2|1260|fast
+Wendy's Baconator|1 burger|290|950|57|38|62|1|1630|fast
+Wendy's Spicy Chicken Sandwich|1 sandwich|213|490|28|51|19|3|1340|fast
+Wendy's Frosty (small chocolate)|1 small|227|350|9|55|9|0|200|fast
+Chick-fil-A Chicken Sandwich|1 sandwich|183|420|29|41|18|1|1400|fast
+Chick-fil-A Grilled Chicken Sandwich|1 sandwich|220|390|28|44|12|4|770|fast
+Chick-fil-A Nuggets (8)|8 nuggets|113|250|27|11|11|0|1210|fast
+Chick-fil-A Grilled Nuggets (12)|12 nuggets|170|200|38|2|4.5|0|720|fast
+Chick-fil-A Waffle Fries (medium)|1 medium|125|420|5|45|24|5|240|fast
+Chick-fil-A Cobb Salad (no dressing)|1 salad|360|530|40|28|29|4|1320|fast
+Popeyes Classic Chicken Sandwich|1 sandwich|199|700|28|50|42|2|1440|fast
+Popeyes 3-piece Tenders|3 tenders|170|440|35|25|22|2|1590|fast
+Taco Bell Crunchwrap Supreme|1 crunchwrap|254|530|16|71|21|6|1200|fast
+Taco Bell Chicken Quesadilla|1 quesadilla|180|510|26|37|27|3|1250|fast
+Taco Bell Crunchy Taco|1 taco|78|170|8|13|9|3|300|fast
+Taco Bell Bean Burrito|1 burrito|198|350|13|55|9|8|1000|fast
+Taco Bell Chicken Power Bowl|1 bowl|404|460|26|50|17|8|1140|fast
+Chipotle Chicken Burrito (rice, beans, salsa, cheese)|1 burrito|560|1000|58|113|33|17|2200|fast
+Chipotle Chicken Bowl (rice, beans, salsa, lettuce)|1 bowl|480|630|50|72|17|15|1700|fast
+Chipotle Steak Burrito Bowl|1 bowl|470|660|45|74|20|15|1800|fast
+Chipotle Chips & Guacamole|1 side|170|770|10|73|50|15|540|fast
+Chipotle Sofritas Bowl|1 bowl|460|620|22|85|22|17|1600|fast
+Boojum Chicken Burrito|1 burrito|550|980|55|110|33|15|2100|fast
+Boojum Chicken Burrito Bowl|1 bowl|480|640|48|70|19|14|1700|fast
+Tortilla (UK) Chicken Burrito|1 burrito|550|950|52|110|32|14|2000|fast
+Shake Shack ShackBurger|1 burger|200|500|29|26|30|0|1250|fast
+Shake Shack Crinkle Cut Fries|1 regular|128|470|6|63|22|6|1100|fast
+In-N-Out Double-Double|1 burger|330|610|37|41|34|3|1440|fast
+In-N-Out Protein Style Double-Double|1 burger|370|520|33|11|39|3|1160|fast
+Panda Express Orange Chicken|1 serving|162|490|25|51|23|0|820|fast
+Panda Express Chow Mein|1 side|266|510|13|80|20|6|860|fast
+Panda Express Grilled Teriyaki Chicken|1 serving|184|300|36|8|13|0|530|fast
+Panera Broccoli Cheddar Soup (bowl)|1 bowl|340|360|14|30|21|7|1330|rest
+Domino's Large Pepperoni Passion|1 slice|105|275|12|28|13|1.6|700|fast
+Domino's Large Cheese & Tomato|1 slice|96|210|10|27|7|1.5|420|fast
+Domino's Large Mighty Meaty|1 slice|115|275|14|27|12|1.6|720|fast
+Domino's Medium Hawaiian|1 slice|75|165|8|20|6|1|400|fast
+Domino's Garlic & Herb Dip|1 pot|28|186|0|0.5|20|0|170|sauce
+Domino's Chicken Strippers (7)|7 strippers|180|470|39|32|20|2|1300|fast
+Domino's Cookies (4)|4 cookies|100|450|5|57|22|2|300|fast
+Domino's Garlic Pizza Bread|1/4 portion|60|170|5|21|7|1.2|350|fast
+Papa John's Large Pepperoni|1 slice|114|310|13|33|14|1.5|780|fast
+Papa John's Large Cheese|1 slice|105|270|11|33|10|1.5|640|fast
+Pizza Hut Medium Pan Pepperoni|1 slice|95|250|10|26|12|1|560|fast
+Pizza Hut Large Thin Margherita|1 slice|72|170|7|20|7|1|380|fast
+Little Caesars Classic Pepperoni|1 slice|94|280|13|31|11|1|580|fast
+Nando's 1/4 Chicken Breast (plain)|1 quarter|180|300|50|0|11|0|600|rest
+Nando's 1/2 Chicken|1 half|440|710|95|0|36|0|1400|rest
+Nando's Chicken Thighs (2, Lemon & Herb)|2 thighs|160|290|38|1|15|0|900|rest
+Nando's Butterfly Chicken|1 butterfly|190|340|52|1|14|0|800|rest
+Nando's Chicken Wrap|1 wrap|300|570|38|56|19|4|1500|rest
+Nando's Spicy Rice (regular)|1 regular|180|280|5|51|6|1.5|600|rest
+Nando's Peri-Peri Chips (regular)|1 regular|180|430|6|58|19|5|500|rest
+Nando's Halloumi (regular)|1 regular|100|340|22|1|28|0|1100|rest
+Nando's Macho Peas (regular)|1 regular|150|210|10|11|13|9|300|rest
+Nando's Garlic Bread (regular)|1 regular|100|330|8|37|17|2|600|rest
+Nando's Corn on the Cob (regular)|1 regular|150|190|5|25|7|4|200|rest
+Nando's Grilled Chicken Burger|1 burger|270|490|43|42|15|2|1200|rest
+Wagamama Chicken Katsu Curry|1 meal|600|1070|42|143|37|6|1600|rest
+Wagamama Chicken Ramen|1 bowl|780|500|38|58|11|4|3100|rest
+Wagamama Yaki Soba|1 meal|450|780|38|98|25|6|2200|rest
+Wagamama Pad Thai (chicken & prawn)|1 meal|450|780|43|83|28|6|2100|rest
+Wagamama Teriyaki Chicken Donburi|1 meal|500|880|46|125|20|5|2300|rest
+Wagamama Chicken Gyoza (5)|5 gyoza|120|260|13|29|9|2|700|rest
+Wagamama Bang Bang Cauliflower|1 portion|200|540|8|52|33|4|1200|rest
+Pizza Express American (classic)|1 pizza|350|870|40|100|33|6|2300|rest
+Pizza Express Leggera Pollo Ad Astra|1 pizza|300|560|33|72|14|8|1600|rest
+Pizza Express Dough Balls (8, with butter)|1 portion|150|500|12|58|24|3|800|rest
+Zizzi Chicken & Prosciutto Pizza|1 pizza|420|960|50|105|36|6|2600|rest
+Milano Margherita (classic)|1 pizza|330|780|34|100|27|5|1700|rest
+Bella Italia Spaghetti Carbonara|1 meal|450|870|33|90|42|4|1900|rest
+Bella Italia Lasagne|1 meal|420|680|37|50|36|4|1600|rest
+TGI Fridays Jack Daniel's Ribs (full rack)|1 rack|600|1300|78|80|72|2|3800|rest
+Frankie & Benny's Chicken Carbonara|1 meal|500|1100|50|95|56|5|2000|rest
+Toby Carvery Roast (beef, potatoes, veg, Yorkshire)|1 plate|650|900|55|90|33|10|1800|rest
+Hard Rock Cafe Legendary Burger|1 burger|450|1140|64|61|69|3|2300|rest
+Harvester Rotisserie Half Chicken|1 half|350|560|80|0|26|0|1300|rest
+Wetherspoons Chicken Tikka Masala & Rice|1 meal|550|980|48|110|35|6|2000|rest
+Wetherspoons Large Fish & Chips|1 meal|600|1400|55|120|76|10|2000|rest
+Wetherspoons 8oz Sirloin & Chips|1 meal|550|1050|62|70|54|7|1100|rest
+Wetherspoons Classic Beef Burger & Chips|1 meal|500|1100|45|95|58|7|2100|rest
+GBK Classic Beef Burger|1 burger|300|760|42|47|44|3|1700|rest
+Bunsen Cheeseburger|1 burger|250|680|38|38|41|2|1500|rest
+Bunsen Fries|1 portion|200|520|7|62|27|6|500|rest
+Eddie Rocket's Rocket Burger|1 burger|300|750|40|45|45|3|1500|rest
+Eddie Rocket's Chocolate Shake|1 shake|500|800|17|100|36|1|400|rest
+Captain America's BBQ Chicken|1 meal|450|800|60|60|35|5|1800|rest
+Chinese: Chicken Curry & Rice (takeaway)|1 meal|650|1050|42|140|35|6|2600|rest
+Chinese: Chicken Balls with Sweet & Sour|6 balls + sauce|300|700|25|80|31|2|1300|rest
+Chinese: Beef in Black Bean Sauce|1 portion|350|420|30|20|24|3|2200|rest
+Chinese: Kung Pao Chicken|1 portion|350|560|38|26|33|4|2200|rest
+Chinese: Salt & Chilli Chicken|1 portion|300|700|40|50|38|3|2000|rest
+Chinese: Egg Fried Rice|1 portion|300|540|13|80|17|2|900|rest
+Chinese: Boiled Rice|1 portion|300|380|7|83|1|1|0|rest
+Chinese: Crispy Shredded Chilli Beef|1 portion|250|720|25|70|38|2|1500|rest
+Chinese: Spring Rolls (2)|2 rolls|120|300|5|30|17|2|600|rest
+Chinese: Prawn Crackers|1 bag|50|270|0.5|30|16|0.5|400|rest
+Chinese: Chow Mein (chicken)|1 portion|400|620|33|70|23|5|2500|rest
+Chinese: Duck spice bag|1 bag|450|1100|36|100|60|7|2600|rest
+Indian: Chicken Tikka Masala|1 portion|350|490|40|17|29|3|1500|rest
+Indian: Chicken Korma|1 portion|350|560|35|18|39|3|1300|rest
+Indian: Chicken Madras|1 portion|350|420|36|14|24|4|1500|rest
+Indian: Lamb Rogan Josh|1 portion|350|510|35|15|35|4|1500|rest
+Indian: Chicken Jalfrezi|1 portion|350|380|38|14|19|4|1500|rest
+Indian: Butter Chicken|1 portion|350|540|36|16|37|3|1400|rest
+Indian: Chana Masala|1 portion|300|330|12|40|14|11|1100|rest
+Indian: Dal Tadka|1 portion|300|300|14|38|10|9|1000|rest
+Indian: Saag Paneer|1 portion|300|420|19|12|33|5|1200|rest
+Indian: Pilau Rice|1 portion|250|420|7|78|9|1|500|rest
+Indian: Onion Bhaji (2)|2 bhajis|120|340|6|30|22|4|600|rest
+Indian: Vegetable Samosa (2)|2 samosas|140|420|7|45|23|4|700|rest
+Indian: Poppadom|1 poppadom|13|65|2|5|4.5|1|300|rest
+Indian: Chicken Biryani|1 portion|450|750|42|85|26|4|1700|rest
+Indian: Tandoori Chicken (half)|1 half|300|420|60|6|17|1|1200|rest
+Thai: Green Curry (chicken) with rice|1 meal|550|850|38|85|40|4|1800|rest
+Thai: Massaman Curry (beef) with rice|1 meal|550|950|40|95|45|5|1600|rest
+Thai: Chicken Pad Thai|1 portion|400|690|30|80|27|4|1800|rest
+Thai: Tom Yum Soup|1 bowl|350|150|15|10|6|1|1600|rest
+Japanese: Chicken Teriyaki with rice|1 meal|450|680|38|95|14|2|1800|rest
+Japanese: Salmon Nigiri (2)|2 pieces|70|110|6|16|2.5|0.2|200|rest
+Japanese: California Roll (8)|8 pieces|220|360|8|56|11|3|800|rest
+Japanese: Tuna Maki (6)|6 pieces|130|180|11|30|1|1|400|rest
+Japanese: Chicken Katsu Bento|1 box|450|820|35|100|30|4|1500|rest
+Japanese: Tonkotsu Ramen|1 bowl|750|900|38|80|45|4|3200|rest
+Japanese: Edamame (salted)|1 portion|150|180|17|13|8|8|400|rest
+Japanese: Poke Bowl (salmon)|1 bowl|450|650|32|75|24|6|1300|rest
+Korean: Bibimbap (beef)|1 bowl|500|650|30|85|20|6|1400|rest
+Korean: Korean Fried Chicken (6 wings)|6 wings|240|720|40|36|45|1|1700|rest
+Mexican: Chicken Fajitas (2 wraps)|2 wraps|400|680|42|65|26|5|1600|rest
+Mexican: Beef Tacos (3, soft)|3 tacos|300|570|30|48|28|5|1200|rest
+Mexican: Chicken Quesadilla|1 quesadilla|250|620|35|42|34|3|1400|rest
+Mexican: Beef Burrito|1 burrito|450|850|38|95|34|10|2000|rest
+Greek: Chicken Souvlaki Pitta|1 pitta|300|560|35|52|22|4|1300|rest
+Greek: Lamb Gyros Wrap|1 wrap|330|720|33|55|40|4|1500|rest
+Turkish: Chicken Shish Kebab with salad & pitta|1 portion|400|650|50|55|23|5|1500|rest
+Turkish: Doner Kebab in Pitta|1 large|400|1000|42|70|60|4|2400|rest
+Turkish: Doner meat & chips|1 portion|500|1300|45|90|80|7|2500|rest
+Middle Eastern: Falafel Wrap|1 wrap|300|620|17|75|28|11|1500|rest
+Middle Eastern: Chicken Shawarma Plate|1 plate|500|850|50|70|38|7|1800|rest
+Spanish: Patatas Bravas|1 portion|200|340|4|38|19|4|600|rest
+Spanish: Paella (seafood)|1 plate|400|560|30|70|17|3|1300|rest
+Italian: Spaghetti Bolognese (restaurant)|1 plate|450|700|35|80|25|6|1300|rest
+Italian: Penne Arrabbiata|1 plate|400|560|16|90|14|7|900|rest
+Italian: Risotto (mushroom)|1 plate|400|620|15|80|25|3|1200|rest
+Italian: Chicken Parmigiana|1 plate|400|800|55|45|45|3|1800|rest
+Italian: Calzone|1 calzone|400|950|42|100|42|5|2200|rest
+Pub: Steak & Guinness Pie with mash|1 meal|550|950|40|80|50|6|2000|rest
+Pub: Bacon & Cabbage with potatoes|1 meal|550|750|42|50|42|8|3200|rest
+Pub: Irish Stew (lamb)|1 bowl|450|520|35|40|24|5|1300|rest
+Pub: Beef & Guinness Stew|1 bowl|450|550|38|35|26|5|1400|rest
+Pub: Seafood Chowder with brown bread|1 bowl|400|560|28|45|29|4|1700|rest
+Pub: Chicken Wings (10, buffalo)|10 wings|400|900|70|5|65|0|3000|rest
+Pub: Club Sandwich & Chips|1 meal|500|1100|50|100|55|7|2200|rest
+Pub: Roast Chicken Dinner|1 plate|600|800|60|70|30|8|1500|rest
+Pub: Shepherd's Pie|1 portion|450|560|30|45|28|5|1300|rest
+Pub: Ploughman's Lunch|1 plate|450|900|35|60|58|6|2000|rest
+Pub: Caesar Salad with Chicken|1 salad|350|580|40|20|38|3|1300|rest
+Pub: Fish Pie|1 portion|450|560|35|40|28|3|1300|rest
+Pub: Scampi & Chips|1 meal|450|1000|30|110|50|8|1500|rest
+Pub: Toasted Special (ham, cheese, tomato, onion)|1 toastie|220|520|28|42|26|3|1700|rest
+Carvery: Roast Turkey & Ham dinner|1 plate|650|950|65|85|38|9|2500|rest`);
+FOOD_X.push(`Charlie Bigham's Chicken Tikka Masala|1/2 pack|403|600|36|31|36|4|1200|ready
+Charlie Bigham's Fish Pie|1/2 pack|325|420|23|25|25|2|900|ready
+Charlie Bigham's Lasagne|1/2 pack|340|600|30|38|35|3|1200|ready
+Charlie Bigham's Moussaka|1/2 pack|324|510|20|24|37|5|900|ready
+M&S Count On Us Chicken Tikka Masala|1 pack|400|400|30|52|7|5|1100|ready
+M&S Spaghetti Bolognese|1 pack|400|500|27|55|18|5|1200|ready
+M&S Macaroni Cheese|1 pack|400|640|26|60|32|3|1500|ready
+M&S Chicken Caesar Wrap|1 wrap|220|500|27|42|24|3|1100|ready
+M&S Prawn Mayonnaise Sandwich|1 sandwich|185|420|18|36|22|3|900|ready
+Tesco Chicken Tikka Masala & Pilau Rice|1 pack|450|650|32|76|23|5|1500|ready
+Tesco Meal Deal Chicken & Bacon Sandwich|1 sandwich|190|480|27|39|24|3|1100|ready
+Tesco BLT Sandwich|1 sandwich|160|420|17|38|22|3|1100|ready
+Tesco Cheese & Onion Sandwich|1 sandwich|170|560|20|36|37|3|1000|ready
+Tesco Egg Mayo Sandwich|1 sandwich|160|380|15|34|20|3|700|ready
+Tesco Tuna & Sweetcorn Sandwich|1 sandwich|180|390|22|38|16|3|800|ready
+Tesco Chicken Salad Sandwich|1 sandwich|190|330|23|36|9|4|800|ready
+Tesco Finest Steak Pie|1/2 pie|260|670|25|50|41|3|1300|ready
+Tesco Cottage Pie|1 pack|400|440|22|40|20|5|1300|ready
+Tesco Lasagne|1 pack|400|560|30|45|28|4|1300|ready
+Tesco Macaroni Cheese|1 pack|400|680|28|60|36|3|1500|ready
+Tesco Sweet & Sour Chicken with Rice|1 pack|450|560|20|100|8|3|900|ready
+Tesco Chicken Chow Mein|1 pack|400|430|24|50|14|4|1600|ready
+Tesco Beef Lasagne (Healthy Living)|1 pack|380|340|22|38|10|4|900|ready
+Tesco Protein Pot Chicken & Egg|1 pot|130|185|25|3|8|1|500|ready
+Tesco Pasta Salad Chicken & Bacon|1 pot|270|560|25|50|28|3|900|ready
+Lidl Deluxe Beef Lasagne|1/2 pack|300|450|25|30|25|3|900|ready
+Aldi Specially Selected Chicken Curry|1 pack|400|560|35|60|20|4|1400|ready
+SuperValu Signature Tastes Lasagne|1/2 pack|300|420|23|32|22|3|900|ready
+Dunnes Stores Simply Better Shepherd's Pie|1/2 pack|350|420|22|35|21|4|1000|ready
+Centra/Spar Chicken Fillet Roll (spicy, with mayo)|1 roll|330|850|45|85|35|4|2200|ready
+Deli: Chicken Fillet Roll (plain, butter)|1 roll|300|680|45|80|18|4|1900|ready
+Deli: Chicken Wedge Roll (no sauce)|1 roll|300|700|35|75|28|4|1800|ready
+Deli: Hot Chicken Breast Box (4 pieces)|1 box|300|720|60|30|38|1|2000|ready
+Deli: Potato Wedges (spicy)|1 box|250|500|6|60|26|6|900|ready
+Deli: Ham & Cheese Toasted Sandwich|1 toastie|200|480|26|42|23|3|1500|ready
+Deli: Chicken Caesar Wrap|1 wrap|300|680|38|55|33|3|1600|ready
+Musclefood Chicken Tikka & Rice (meal prep)|1 meal|400|440|40|50|8|4|900|ready
+Fuel10K Breakfast Drink Chocolate|1 bottle|330|196|20|20|3.6|1|200|bar
+Fuel10K Porridge Pot Chocolate|1 pot|70|270|15|38|6|5|100|bfast
+Gym Kitchen Chicken Tikka Masala|1 pack|400|430|36|45|12|4|1000|ready
+Gym Kitchen Beef Chilli|1 pack|400|400|33|45|9|7|900|ready
+Mighty Meals Chicken Teriyaki|1 meal|400|480|40|56|10|4|1100|ready
+Lean Cuisine Chicken Alfredo|1 meal|283|290|17|40|7|2|650|ready
+Lean Cuisine Herb Roast Chicken|1 meal|226|180|15|19|5|3|600|ready
+Healthy Choice Power Bowl Chicken Feta|1 bowl|276|320|23|33|10|6|590|ready
+Stouffer's Mac & Cheese|1 cup|226|350|15|36|16|2|1020|ready
+Stouffer's Lasagna with Meat Sauce|1 portion|283|350|21|38|12|3|870|ready
+Amy's Bean & Rice Burrito|1 burrito|170|300|10|47|8|7|550|ready
+Amy's Lentil Soup|1 cup|245|180|9|25|5|7|680|ready
+Hot Pockets Pepperoni Pizza|1 sandwich|127|320|11|35|15|2|680|ready
+Totino's Pizza Rolls|6 rolls|85|210|7|25|9|1|380|ready
+Kraft Mac & Cheese (prepared)|1 cup|200|350|10|48|13|2|720|ready
+Bird's Eye Voila Chicken Alfredo|1/2 bag|340|430|20|55|15|3|1100|ready
+Pot Noodle Chicken & Mushroom|1 pot|305|380|9|56|14|3|1200|ready
+Pot Noodle Bombay Bad Boy|1 pot|300|380|8|56|14|3|1200|ready
+Pot Noodle Beef & Tomato|1 pot|305|385|9|56|14|3|1200|ready
+Batchelors Super Noodles Chicken|1/2 pack made|170|225|5|31|9|1.5|800|ready
+Batchelors Super Noodles BBQ Beef|1/2 pack made|170|225|5|31|9|1.5|800|ready
+Batchelors Pasta 'n' Sauce Cheese Leek & Ham|1/2 pack made|200|240|8|43|3.6|2.5|900|ready
+Batchelors Cup a Soup Chicken|1 sachet made|200|90|1.2|12|4|0.5|800|ready
+Maggi 2-Minute Noodles Chicken|1 packet|73|330|7|46|13|2|900|ready
+Nissin Cup Noodles Chicken|1 cup|64|290|6|37|13|2|1210|ready
+Maruchan Ramen Chicken (US)|1/2 package|43|190|5|26|7|1|830|ready
+Shin Ramyun (Nongshim)|1 pack|120|500|10|79|16|3|1790|ready
+Indomie Mi Goreng|1 pack|80|380|8|52|16|2|1100|ready
+Itsu Miso Noodle Cup|1 pot|67|210|7|38|3|2|1400|ready
+Mug Shot Roast Chicken Noodles|1 sachet made|250|210|5|38|3.6|2|900|ready
+Knorr Pasta n Sauce Chicken (US Sides)|1 cup made|200|260|8|47|4|2|880|ready
+Uncle Ben's Express Chicken Rice|1/2 pouch|125|200|4.5|40|2.6|1.5|500|ready
+Heinz Cream of Tomato Soup|1/2 tin|200|120|1.8|14|6|0.8|800|ready
+Heinz Cream of Chicken Soup|1/2 tin|200|110|3|10|6|0.4|800|ready
+Heinz Big Soup Chicken & Vegetable|1/2 tin|200|90|5|12|2|2|800|ready
+Baxters Favourites Lentil & Bacon|1/2 tin|200|120|8|16|2.5|3|900|ready
+Baxters Vegetarian Minestrone|1/2 tin|200|80|2.5|14|1.5|2.5|800|ready
+Campbell's Chicken Noodle Soup|1 cup made|245|60|3|8|2|1|890|ready
+Campbell's Chunky Classic Chicken Noodle|1 cup|245|100|9|12|2|1|790|ready
+Glenisk / Soup Co chicken & veg (fresh)|1/2 tub|300|150|10|18|4|3|900|ready
+Knorr Chicken Noodle (packet)|1 cup|250|50|1.5|9|0.8|0.4|900|ready
+Fresh soup (New Covent Garden) Carrot & Coriander|1/2 carton|300|120|2.4|16|5|4|900|ready
+Goodfella's Thin Pepperoni|1/2 pizza|172|470|19|47|22|3|1100|ready
+Goodfella's Deeply Delicious Margherita|1/2 pizza|245|620|26|75|23|4|1300|ready
+Goodfella's Thin Margherita|1/2 pizza|170|440|19|48|19|3|1000|ready
+Chicago Town Deep Dish Pepperoni|1 pizza|170|430|16|46|20|3|1000|ready
+Chicago Town Takeaway Pepperoni|1/2 pizza|295|760|30|90|31|5|1800|ready
+Dr. Oetker Ristorante Pepperoni Salame|1/2 pizza|160|440|17|39|23|3|1100|ready
+Dr. Oetker Ristorante Mozzarella|1/2 pizza|167|440|17|40|23|3|900|ready
+Dr. Oetker Casa di Mama Pepperoni|1/2 pizza|210|540|21|57|25|4|1300|ready
+DiGiorno Rising Crust Pepperoni|1/6 pizza|136|370|16|41|16|2|880|ready
+Red Baron Classic Crust Pepperoni|1/4 pizza|120|370|14|36|19|2|850|ready
+Frozen pizza, Aldi Mama Cucina|1/2 pizza|180|450|18|52|19|3|1000|ready
+Rustlers Flame Grilled Quarter Pounder|1 burger|190|520|25|39|29|2|1000|ready
+Rustlers Chicken Sandwich|1 sandwich|150|420|17|38|22|2|900|ready
+Ginsters Cornish Pasty|1 pasty|227|620|14|57|37|3|1100|ready
+Ginsters Chicken & Mushroom Slice|1 slice|180|480|11|40|30|2|800|ready
+Pork pie (Pork Farms)|1 pie|140|530|13|35|38|1.5|900|ready
+Scotch egg|1 egg|113|280|12|17|18|2|600|ready
+Sausage roll (supermarket)|1 roll|65|220|5|15|16|1|400|ready
+Cornish pasty (bakery)|1 pasty|250|680|16|60|42|3|1200|ready
+Quiche Lorraine (slice)|1/4 quiche|100|290|9|17|21|1|450|ready
+Chicken pot pie|1 pie|283|630|21|50|38|3|1000|ready
+Chicken & ham pie (Aldi)|1 pie|175|460|14|36|29|2|800|ready
+Spring rolls (frozen, veg)|4 mini rolls|80|180|3|22|9|2|300|ready
+Onion rings (frozen)|6 rings|80|210|3|22|12|1.5|400|ready
+Mozzarella sticks (frozen)|4 sticks|90|270|11|20|16|1|600|ready
+Chicken wings, buffalo (frozen)|5 wings|130|310|24|3|22|0|900|ready
+Garlic mushrooms (breaded, frozen)|6 pieces|100|220|4|25|11|2|400|ready
+Hummus (Sabra Classic)|2 tbsp|28|70|2|4|5|1|130|sauce
+Hummus, reduced fat (Tesco)|2 tbsp|30|60|2.2|4|3.8|1.6|120|sauce
+Guacamole (Wholly)|2 tbsp|30|50|0.6|3|4.5|2|100|sauce
+Salsa (Old El Paso)|2 tbsp|30|10|0.4|2|0|0.4|200|sauce
+Tzatziki (Tesco)|2 tbsp|30|40|1.3|1.5|3.3|0|100|sauce
+Pesto, green (Sacla)|1 tbsp|15|70|0.8|0.8|7|0.5|150|sauce
+Pesto, Sacla Free From|1 tbsp|15|60|0.5|1|6|0.4|150|sauce
+Dolmio Bolognese Original|1/4 jar|125|58|1.6|11|0.5|1.6|500|sauce
+Dolmio Bolognese Light|1/4 jar|125|45|1.6|7.5|0.3|1.8|450|sauce
+Dolmio Lasagne White Sauce|1/4 jar|118|110|0.6|7|9|0.2|450|sauce
+Loyd Grossman Tomato & Basil|1/4 jar|87|65|1|6|4|1|350|sauce
+Ragú Traditional (US)|1/2 cup|125|80|2|13|2.5|3|480|sauce
+Rao's Marinara|1/2 cup|125|100|2|6|8|1|420|sauce
+Prego Traditional|1/2 cup|125|90|2|14|2.5|2|480|sauce
+Bertolli Alfredo|1/4 cup|62|100|1|2|9|0|370|sauce
+Uncle Ben's / Ben's Sweet & Sour (jar)|1/4 jar|112|100|0.6|23|0.2|0.6|400|sauce
+Patak's Tikka Masala sauce|1/4 jar|112|130|2|9|9|1.5|600|sauce
+Patak's Korma sauce|1/4 jar|112|160|1.6|10|12|1|500|sauce
+Patak's Mango Chutney|1 tbsp|15|35|0|9|0|0.2|170|sauce
+Sharwood's Sweet & Sour|1/4 jar|106|100|0.5|24|0.2|0.5|400|sauce
+Blue Dragon Teriyaki Sauce|1 tbsp|15|25|0.6|5|0|0|700|sauce
+Blue Dragon Sweet Chilli Sauce|1 tbsp|15|36|0.1|9|0|0|200|sauce
+Kikkoman Soy Sauce|1 tbsp|15|10|1.5|1|0|0|900|sauce
+Hoisin sauce|1 tbsp|16|35|0.5|7|0.5|0.4|260|sauce
+Oyster sauce|1 tbsp|18|10|0.2|2|0|0|500|sauce
+Sriracha (Huy Fong)|1 tsp|5|5|0|1|0|0|100|sauce
+Frank's RedHot Original|1 tsp|5|0|0|0|0|0|190|sauce
+Tabasco|1 tsp|5|0|0|0|0|0|35|sauce
+Cholula Original|1 tsp|5|0|0|0|0|0|110|sauce
+Nando's Peri-Peri Sauce (Medium)|1 tbsp|15|10|0.1|1|0.5|0|350|sauce
+Nando's Garlic Peri-Peri|1 tbsp|15|15|0.1|1|1|0|330|sauce
+Nando's Perinaise|1 tbsp|15|65|0.1|1|7|0|150|sauce
+Chipotle mayo (Hellmann's)|1 tbsp|15|90|0.2|1|9.5|0|100|sauce
+Burger sauce (Heinz)|1 tbsp|15|60|0.2|2.5|5.5|0|120|sauce
+Big Mac sauce (bottled)|1 tbsp|15|60|0|2|6|0|120|sauce
+Heinz Tomato Ketchup 50% Less Sugar|1 tbsp|15|11|0.3|2.3|0|0.1|130|sauce
+Heinz BBQ Sauce Classic|1 tbsp|15|21|0.2|5|0|0.1|150|sauce
+Sweet Baby Ray's BBQ|2 tbsp|37|70|0|17|0|0|290|sauce
+Heinz Salad Cream|1 tbsp|15|47|0.2|2.5|4|0|150|sauce
+Heinz Light Salad Cream|1 tbsp|15|28|0.2|2.3|2|0|150|sauce
+HP Brown Sauce|1 tbsp|15|18|0.2|4|0|0.1|200|sauce
+Colman's English Mustard|1 tsp|5|9|0.4|0.4|0.6|0|150|sauce
+Dijon mustard (Maille)|1 tsp|5|8|0.4|0.2|0.6|0|300|sauce
+Yellow mustard (French's)|1 tsp|5|0|0|0|0|0|55|sauce
+Honey mustard dressing|1 tbsp|15|60|0.1|4|5|0|100|sauce
+Caesar dressing (Kraft)|1 tbsp|15|75|0.3|0.5|8|0|160|sauce
+Ranch dressing (Hidden Valley)|2 tbsp|30|130|0|2|13|0|260|sauce
+Ranch, light (Hidden Valley)|2 tbsp|30|70|1|3|6|0|290|sauce
+Balsamic vinegar|1 tbsp|15|15|0|3|0|0|5|sauce
+Balsamic glaze|1 tbsp|15|35|0|8|0|0|10|sauce
+French dressing (Newman's Own)|1 tbsp|15|70|0|1|7|0|110|sauce
+Olive oil & lemon dressing (homemade)|1 tbsp|15|90|0|0.5|10|0|60|sauce
+Walden Farms zero-calorie dressing|2 tbsp|30|0|0|0|0|0|300|sauce
+Bisto Gravy (made up)|50 ml|50|15|0.2|2.5|0.5|0|300|sauce
+Bisto Gravy Granules (chicken, made up)|50 ml|50|17|0.1|2.6|0.7|0|330|sauce
+Bread sauce|2 tbsp|45|50|1.5|7|2|0.3|150|sauce
+Cranberry sauce|1 tbsp|15|25|0|6|0|0.2|5|sauce
+Mint sauce|1 tbsp|15|15|0.2|3|0|0.3|200|sauce
+Apple sauce (jar)|1 tbsp|15|15|0|4|0|0.2|5|sauce
+Cheese sauce (homemade)|1/4 cup|60|110|5|5|8|0|250|sauce
+Garlic butter|1 tbsp|14|100|0.1|0.3|11|0|80|sauce
+Golden syrup (Lyle's)|1 tbsp|20|60|0|16|0|0|60|sauce
+Maple syrup, sugar-free|2 tbsp|30|15|0|5|0|3|80|sauce
+Sugar (white)|1 tsp|4|16|0|4|0|0|0|sauce
+Brown sugar|1 tsp|4|15|0|4|0|0|0|sauce
+Agave syrup|1 tbsp|21|65|0|16|0|0|0|sauce
+Stevia / sweetener (Canderel)|1 tablet|0.1|0|0|0|0|0|0|sauce
+Marmite|1 tsp|5|12|2|0.9|0|0.2|240|sauce
+Vegemite|1 tsp|5|9|1.3|0.6|0|0.4|170|sauce
+Bonne Maman Strawberry Conserve|1 tbsp|15|35|0|9|0|0.2|0|sauce
+Chivers Jam (strawberry)|1 tbsp|15|38|0|9|0|0.1|0|sauce
+St Dalfour Reduced Sugar Jam|1 tbsp|15|25|0|6|0|0.3|0|sauce
+Marmalade (Robertson's)|1 tbsp|15|39|0|10|0|0.1|5|sauce
+Lemon curd|1 tbsp|15|48|0.1|9|1.3|0|10|sauce
+Chocolate sauce (Hershey's)|1 tbsp|20|50|0.5|12|0|0.5|15|sauce
+Caramel sauce|1 tbsp|20|70|0.4|13|2|0|60|sauce
+Custard (Bird's, made up)|1/2 cup|125|125|4|20|3.5|0|60|sauce
+Stock cube (Knorr, made up)|250 ml|250|20|0.5|2|1|0|1000|sauce
+Coconut milk (full fat, canned)|1/4 tin|100|180|1.6|3|18|0|10|sauce
+Coconut milk (light, canned)|1/4 tin|100|70|0.6|2|7|0|10|sauce
+Curry paste, Thai green (Blue Dragon)|1 tbsp|15|25|0.4|1.5|1.8|0.5|500|sauce
+Harissa paste|1 tbsp|15|20|0.4|2|1.3|0.6|300|sauce
+Gochujang|1 tbsp|20|40|0.6|8|0.3|0.5|500|sauce
+Miso paste|1 tbsp|17|34|2|4|1|0.9|630|sauce
+Fish sauce|1 tbsp|18|6|0.9|0.7|0|0|1400|sauce
+Salt|1/4 tsp|1.5|0|0|0|0|0|580|sauce`);
+/* =====================================================================
    NUTRITION — energy (Mifflin-St Jeor / Katch-McArdle), goal-rate based
    deficits/surpluses, protein by goal, carb periodisation, food log,
    adaptive TDEE from intake + weight trend.
@@ -1752,8 +3647,10 @@ Coffee, black|2|0.3|0|0|0|5|240|1 mug|drink
 Ketchup|101|1|27|0.1|0.3|907|15|1 tbsp|sauce
 Soy sauce|53|8|4.9|0.6|0.8|5493|15|1 tbsp|sauce`;
 const CAT_MAP = { protein: 'prot', carb: 'grain', meal: 'ready', sport: 'drink', supp: 'bar' };
+function servRow(l, id) { const [n, sl, g, kcal, p, c, f, fib, na, cat] = l.split('|'); if (!cat) return null; const m = 100 / (+g || 100); return { id, n, sl, sg: +g || 100, kcal: rnd(kcal * m, 1), p: rnd(p * m, 2), c: rnd(c * m, 2), f: rnd(f * m, 2), fib: rnd(fib * m, 2), na: rnd(na * m, 0), cat: cat.trim() }; }
 const FOODS = FOOD_RAW.split('\n').map((l, i) => { const [n, kcal, p, c, f, fib, na, sg, sl, cat] = l.split('|'); return { id: 'f' + i, n, kcal: +kcal, p: +p, c: +c, f: +f, fib: +fib, na: +na, sg: +sg, sl, cat: CAT_MAP[cat] || cat }; })
-  .concat(FOOD_SERV.split('\n').map((l, i) => { const [n, sl, g, kcal, p, c, f, fib, na, cat] = l.split('|'); const m = 100 / +g; return { id: 's' + i, n, sl, sg: +g, kcal: rnd(kcal * m, 1), p: rnd(p * m, 2), c: rnd(c * m, 2), f: rnd(f * m, 2), fib: rnd(fib * m, 2), na: rnd(na * m, 0), cat }; }));
+  .concat(FOOD_SERV.split('\n').map((l, i) => servRow(l, 's' + i)));
+(() => { const dkey = n => n.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); const seen = new Set(FOODS.map(f => dkey(f.n))); FOOD_X.join('\n').split('\n').forEach((l, i) => { if (!l.trim()) return; const f = servRow(l, 'x' + i); if (!f || seen.has(dkey(f.n))) return; seen.add(dkey(f.n)); FOODS.push(f); }); })();
 const allFoods = () => FOODS.concat(S.customFoods || [], S.onlineFoods || []);
 const foodByName = n => { const q = n.toLowerCase(); const A = allFoods(); return A.find(f => f.n.toLowerCase() === q) || A.find(f => f.n.toLowerCase().startsWith(q)) || A.find(f => f.n.toLowerCase().includes(q)); };
 const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks', 'Training'];
@@ -1805,10 +3702,10 @@ VIEWS.fuel = () => {
   const k = dk(addD(new Date(), UI.foodDay)); const T = nutTargets(k), t = dayTotals(k);
   const head = `<div class="pageh"><div><div class="eyebrow">Nutrition · ${({ cut: 'Cutting', bulk: 'Lean bulking', maintain: 'Maintenance', recomp: 'Recomposition' })[T.goal]}</div><h1 class="d">Fuel the work</h1><p>Targets adapt every day to your goal, body and the training on your plan.</p></div>
     <div class="row"><button class="iconbtn" data-act="fday" data-v="-1">${ic('left')}</button><b class="d" style="font-size:20px;min-width:120px;text-align:center">${UI.foodDay === 0 ? 'Today' : fmtDate(k)}</b><button class="iconbtn" data-act="fday" data-v="1" ${UI.foodDay >= 0 ? 'disabled style="opacity:.3"' : ''}>${ic('right')}</button></div></div>`;
-  const rings = `<div class="card hl hero"><div class="stripe"></div><div class="row" style="gap:28px;justify-content:space-around">
+  const rings = `<div class="card hl hero"><div class="stripe"></div><div class="row fuelhero" style="gap:28px;justify-content:space-around">
     ${ring(t.kcal / T.kcal, { size: 170, w: 14, inner: `<div class="num" style="font-size:40px">${Math.round(T.kcal - t.kcal)}</div><div class="xs dim">${T.kcal - t.kcal >= 0 ? 'KCAL LEFT' : 'KCAL OVER'}</div>` })}
-    <div class="row" style="gap:18px">${[['Protein', t.p, T.prot, 'var(--pro)'], ['Carbs', t.c, T.carb, 'var(--carb)'], ['Fat', t.f, T.fat, 'var(--fat)'], ['Fibre', t.fib, T.fib, 'var(--fib)']].map(([n, v, g, c]) => `<div style="text-align:center">${ring(v / g, { size: 92, w: 9, color: c, inner: `<div class="num" style="font-size:22px">${Math.round(v)}</div><div class="xs dim">/${Math.round(g)}g</div>` })}<div class="xs" style="margin-top:6px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)">${n}</div></div>`).join('')}</div>
-    <div class="col" style="min-width:200px"><div class="kv"><dt>Target</dt><dd>${Math.round(T.kcal)} kcal</dd><dt>Eaten</dt><dd>${Math.round(t.kcal)} kcal</dd><dt>Maintenance</dt><dd>${Math.round(T.tdee)} kcal</dd><dt>${T.delta < 0 ? 'Deficit' : 'Surplus'}</dt><dd>${Math.round(Math.abs(T.delta))} kcal</dd><dt>Sodium</dt><dd>${Math.round(t.na)} mg</dd></div>
+    <div class="row mrings" style="gap:18px">${[['Protein', t.p, T.prot, 'var(--pro)'], ['Carbs', t.c, T.carb, 'var(--carb)'], ['Fat', t.f, T.fat, 'var(--fat)'], ['Fibre', t.fib, T.fib, 'var(--fib)']].map(([n, v, g, c]) => `<div style="text-align:center">${ring(v / g, { size: 92, w: 9, color: c, inner: `<div class="num" style="font-size:22px">${Math.round(v)}</div><div class="xs dim">/${Math.round(g)}g</div>` })}<div class="xs" style="margin-top:6px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)">${n}</div></div>`).join('')}</div>
+    <div class="col fkv" style="min-width:200px"><div class="kv"><dt>Target</dt><dd>${Math.round(T.kcal)} kcal</dd><dt>Eaten</dt><dd>${Math.round(t.kcal)} kcal</dd><dt>Maintenance</dt><dd>${Math.round(T.tdee)} kcal</dd><dt>${T.delta < 0 ? 'Deficit' : 'Surplus'}</dt><dd>${Math.round(Math.abs(T.delta))} kcal</dd><dt>Sodium</dt><dd>${Math.round(t.na)} mg</dd></div>
     ${T.ex.parts.length ? `<div class="xs dim">Training today: ${T.ex.parts.join(' · ')}</div>` : '<div class="xs dim">Rest day — carbs scaled down.</div>'}</div>
   </div>${T.warn ? `<div class="note warn mt">${T.warn}</div>` : ''}</div>`;
   const body = { log: fuelLog, analytics: fuelAnalytics, timing: fuelTiming, guide: fuelGuide, setup: fuelSetup }[UI.fuelTab](k, T, t);
@@ -3210,6 +5107,155 @@ function waterPlanCard(k = TODAY()) {
     <div class="xs dim mt">${IS_IOS && !STANDALONE ? 'iPhone tip: Safari can only send web notifications to apps added to the Home Screen. Calendar reminders work everywhere and repeat daily.' : 'Calendar reminders repeat daily at these times.'}</div></div>`;
 }
 /* =====================================================================
+   MEAL COACH: for each meal today, compare what you logged with that
+   meal's target, say what to prioritise (more protein / carbs / veg,
+   go lighter on fat...), then suggest specific foods to add.
+   ===================================================================== */
+const COACH_POOL = {
+  b: {
+    p: ['Skyr', 'Greek yogurt 0% (Fage', 'Egg, large (boiled)', 'Two Chicks Liquid Egg White', 'Arla Protein Yogurt Natural', 'Cottage cheese (low fat)', 'Smoked salmon', 'Denny Turkey Rashers', 'Myprotein Impact Whey', 'Weetabix Protein', 'Avonmore Protein Milk Vanilla', 'Lidl Milbona Skyr Natural', 'Glenisk High Protein Strawberry', 'Oikos Pro'],
+    c: ['Banana', 'Porridge made with semi-skimmed milk', "Flahavan's Progress Oatlets", 'Bread, sourdough', 'Bagel, plain', 'Weetabix', 'Blueberries', 'Granola (plain)', 'Brennans Wholemeal', 'Raspberries', 'Honey'],
+    f: ['Peanut butter', 'Avocado', 'Almonds', 'Chia seeds', 'Walnuts', 'Whole Earth Smooth'],
+    v: ['Raspberries', 'Blueberries', 'Kiwi', 'Strawberries', 'Spinach (raw)', 'Cherry tomatoes', 'Mushrooms'],
+  },
+  m: {
+    p: ['Chicken breast, grilled', 'Tuna can, in spring water', 'Salmon fillet (baked)', 'Lean beef mince 5%', 'Turkey mince, 2% fat', 'Prawns', 'Cod fillet (baked)', 'Chicken mini fillets', 'Egg, large (boiled)', 'Denny Chicken Fillets', 'Cottage cheese (low fat)', 'Tofu, firm', 'Quorn pieces', 'Hake fillet'],
+    c: ['Basmati rice (cooked)', 'White potato (boiled)', 'Sweet potato (baked)', "Ben's Original Microwave Rice Basmati", 'Tilda Steamed Basmati', 'Wrap, wholemeal', 'Wholewheat pasta (cooked)', 'Quinoa (cooked)', 'Potatoes, baby', 'Bread, sourdough', 'Kidney beans (canned, drained)'],
+    f: ['Avocado', 'Olive oil', 'Feta', 'Cheddar', 'Hummus', 'Pesto, green', 'Mixed nuts'],
+    v: ['Broccoli (steamed)', 'Mixed salad leaves', 'Peppers (bell)', 'Green beans', 'Tenderstem broccoli', 'Spinach (raw)', 'Cherry tomatoes', 'Stir-fry vegetables', 'Birds Eye Garden Peas', 'Carrot'],
+  },
+  s: {
+    p: ['Beef jerky', 'Barebells Salty Peanut', 'Skyr', 'Oikos Pro', 'Cottage cheese (low fat)', 'Edamame', 'Myprotein Clear Whey', 'Arla Protein Pudding', 'Fulfil Chocolate Peanut', 'Babybel light', 'Ehrmann High Protein Pudding', 'Grenade Carb Killa Cookies', 'Biltong'],
+    c: ['Banana', 'Apple', 'Rice cakes (plain)', 'Medjool dates', 'Grapes, red', 'Clementine', 'Nakd Cocoa Orange'],
+    f: ['Almonds', 'Peanut butter', 'Trail mix', 'Mixed nuts', 'Cashews'],
+    v: ['Carrot', 'Cucumber', 'Apple', 'Blueberries', 'Cherry tomatoes', 'Clementine'],
+  },
+  pre: {
+    p: ['Greek yogurt 0% (Fage', 'Myprotein Clear Whey', 'Skyr'],
+    c: ['Banana', 'Rice cakes (plain)', 'Bagel, plain', 'Medjool dates', 'Honey', 'Bread, white', 'Jam', 'SiS GO Isotonic Gel', 'Weetabix'],
+    f: [], v: ['Banana', 'Grapes, red'],
+  },
+  post: {
+    p: ['Myprotein Impact Whey', 'Chocolate milk', 'Avonmore Protein Milk Chocolate', 'Chicken breast, grilled', 'Greek yogurt 0% (Fage', 'Fairlife Core Power', 'Skyr', 'Egg, large (boiled)', 'Arla Protein Milk Drink'],
+    c: ['Banana', 'Basmati rice (cooked)', 'Bagel, plain', 'Rice cakes (plain)', 'Weetabix', 'White potato (boiled)', 'Medjool dates'],
+    f: [], v: ['Blueberries', 'Broccoli (steamed)', 'Banana'],
+  },
+  bed: {
+    p: ['Casein protein', 'Cottage cheese (low fat)', 'Skyr', 'Greek yogurt 0% (Fage', 'Arla Protein Pudding', 'Lindahls Kvarg', 'Quark', 'Optimum Nutrition Gold Standard Casein'],
+    c: ['Raspberries', 'Kiwi', 'Blueberries'], f: ['Almonds', 'Walnuts', 'Peanut butter'], v: ['Raspberries', 'Kiwi'],
+  },
+};
+const COACH_VEGAN_P = ['Tofu, firm', 'Tempeh', 'Edamame', 'Seitan', 'Alpro High Protein Plain', 'Vegan protein', 'Lentils (cooked)', 'Chickpeas (canned', 'Soy milk', 'Misfits Vegan Chocolate', 'Quorn Vegan', 'THIS Isn', 'Beyond Burger', 'Myprotein Vegan Blend', 'Tofu, Tofoo'];
+const MEAT_RE = /chicken|beef|tuna|salmon|turkey|prawn|cod\b|hake|ham\b|jerky|biltong|mince|rasher|fish|steak|pork|bacon|sausage/i;
+const ANIMAL_RE = /yogurt|yoghurt|skyr|cottage|egg|whey|casein|milk|cheese|cheddar|feta|quark|kvarg|honey|oikos|babybel|pudding|core power|barebells|fulfil|grenade|porridge made with semi|pesto|carb killa|glenisk|arla|avonmore|lindahls|ehrmann|danio|m[uü]ller|milbona|brooklea|quorn pieces|quorn mince|quorn fillets/i;
+const FOCUS_UI = {
+  p: ['var(--pro)', '⬆', 'Protein'], c: ['var(--carb)', '⬆', 'Carbs'], f: ['var(--fat)', '⬆', 'Healthy fat'], v: ['var(--good)', '🥦', 'Veg & fibre'],
+  'f-': ['var(--warn)', '⬇', 'Fat'], 'c-': ['var(--warn)', '⬇', 'Carbs'], ok: ['var(--volt)', '✓', 'On target'],
+};
+function coachPool(type, key) {
+  const d = dietKey(); let list = (COACH_POOL[type] || COACH_POOL.m)[key] || [];
+  if (d === 'g') { list = list.filter(n => !MEAT_RE.test(n) && !ANIMAL_RE.test(n)); if (key === 'p') list = (type === 'm' ? COACH_VEGAN_P : ['Alpro High Protein Plain', 'Myprotein Vegan Blend', 'Alpro Protein Soya Drink', 'Edamame', 'Tofu, firm', 'Misfits Vegan Chocolate', 'Soy milk', 'Bulk Vegan Protein']).concat(list); }
+  else if (d === 'v') { list = list.filter(n => !MEAT_RE.test(n)); if (key === 'p') list = list.concat(['Tofu, firm', 'Quorn pieces', 'Edamame', 'Tempeh']); }
+  return list;
+}
+function coachType(g) { if (g.role === 'pre') return 'pre'; if (g.role === 'post') return 'post'; if (g.role === 'bed') return 'bed'; if (g.slot === 's') return 's'; if (g.slot === 'b') return 'b'; return 'm'; }
+/* group today's meal events by the meal label you log under (Breakfast / Lunch / Dinner / Snacks / Training) */
+function mealGroups(k) {
+  const ev = daySchedule(k).filter(e => e.kind === 'meal'); const L = S.food[k] || []; const G = [];
+  ev.forEach(m => {
+    let g = G.find(x => x.meal === m.meal);
+    if (!g) { g = { meal: m.meal, ids: [], t: m.t, slot: m.slot, role: m.role, small: m.w < 1, sub: m.sub, icon: m.icon, name: m.name.split(' +')[0], first: m, tgt: { kcal: 0, p: 0, c: 0, f: 0 }, done: true }; G.push(g); }
+    else if (g.slot === 's' && m.role === 'bed') g.hasBed = true;
+    g.ids.push(m.id); g.tgt.kcal += m.kcal; g.tgt.p += m.p; g.tgt.c += m.c; g.tgt.f += m.f; g.done = g.done && m.done;
+  });
+  G.forEach(g => {
+    const items = L.filter(e => e.meal === g.meal); g.items = items;
+    g.got = { kcal: 0, p: 0, c: 0, f: 0, fib: 0 }; items.forEach(e => { for (const x in g.got) g.got[x] += e[x] || 0; });
+    g.rem = { kcal: g.tgt.kcal - g.got.kcal, p: g.tgt.p - g.got.p, c: g.tgt.c - g.got.c, f: g.tgt.f - g.got.f };
+    g.type = coachType(g); if (g.type === 's' && g.hasBed && g.ids.length === 1) g.type = 'bed';
+    g.foci = mealFoci(g);
+  });
+  return G;
+}
+function mealFoci(g) {
+  const goal = (nutTargets().goal) || 'maintain'; const T = g.tgt, got = g.got, rem = g.rem, F = [];
+  const why = {
+    pre: g.small ? 'Fast-digesting carbs top up blood glucose for the session; fat and fibre slow digestion and can upset your stomach.' : 'This is your main fuel 2–3 h before training: plenty of carbs, lean protein, and only a little fat and fibre.',
+    post: 'Protein starts muscle repair; carbs refill glycogen. Both matter most in the 1–2 h after training.',
+    bed: 'Slow-digesting casein protein feeds muscle repair overnight and keeps hunger away until breakfast.',
+    s: goal === 'bulk' ? 'Snacks are where a bulk is won: calorie-dense, easy to eat.' : 'A protein-led snack keeps you full and spreads protein across the day.',
+    b: goal === 'cut' ? 'A high-protein breakfast reduces hunger and cravings later in the day (Leidy 2013).' : 'Start the day with protein plus slow carbs for steady energy.',
+    m: goal === 'cut' ? 'On a cut: protein and veg fill you up for few calories, with carbs sized to your training.' : goal === 'bulk' ? 'On a bulk: a big plate with carbs and protein, plus some fats for easy calories.' : 'Build the plate around a protein, a starch and colourful veg.',
+  }[g.type];
+  if (!got.kcal) {
+    const plan = {
+      pre: g.small ? [['c', `Fast carbs ~${Math.round(T.c)} g`], ['f-', 'Keep fat & fibre low']] : [['c', `Carbs ~${Math.round(T.c)} g`], ['p', `Lean protein ~${Math.round(T.p)} g`], ['f-', 'Light on fat']],
+      post: [['p', `Protein ~${Math.round(T.p)} g`], ['c', `Carbs ~${Math.round(T.c)} g`]],
+      bed: [['p', `Slow protein ~${Math.round(T.p)} g`], ['f', 'A little fat is fine']],
+      s: goal === 'bulk' ? [['c', `Carbs ~${Math.round(T.c)} g`], ['f', 'Calorie-dense fats'], ['p', `Protein ~${Math.round(T.p)} g`]] : [['p', `Protein ~${Math.round(T.p)} g`], ['v', 'Fruit or veg']],
+      b: goal === 'cut' ? [['p', `Protein ~${Math.round(T.p)} g`], ['v', 'Fruit or veg'], ['c', `Slow carbs ~${Math.round(T.c)} g`]] : [['p', `Protein ~${Math.round(T.p)} g`], ['c', `Carbs ~${Math.round(T.c)} g`], ['f', 'Some healthy fat']],
+      m: goal === 'cut' ? [['p', `Protein ~${Math.round(T.p)} g`], ['v', 'Half the plate veg'], ['c', `Carbs ~${Math.round(T.c)} g`]] : goal === 'bulk' ? [['c', `Carbs ~${Math.round(T.c)} g`], ['p', `Protein ~${Math.round(T.p)} g`], ['f', 'Add healthy fats']] : [['p', `Protein ~${Math.round(T.p)} g`], ['c', `Carbs ~${Math.round(T.c)} g`], ['v', 'Colourful veg']],
+    }[g.type];
+    return { list: plan, why, empty: true };
+  }
+  const r = x => got[x] / Math.max(1, T[x]);
+  if (rem.p > 8 && r('p') < .8) F.push(['p', `More protein · +${Math.round(rem.p)} g`]);
+  if (rem.c > 15 && r('c') < .7 && g.type !== 'bed') F.push(['c', `More carbs · +${Math.round(rem.c)} g`]);
+  if (got.f > T.f * 1.3 && got.f - T.f > 6) F.push(['f-', `Fat is high (${Math.round(got.f)}/${Math.round(T.f)} g). Keep the rest lean`]);
+  else if (rem.f > 8 && r('f') < .5 && goal !== 'cut' && !['pre', 'post'].includes(g.type)) F.push(['f', `Some healthy fat · +${Math.round(rem.f)} g`]);
+  if (got.c > T.c * 1.3 && got.c - T.c > 20 && !['pre', 'post'].includes(g.type)) F.push(['c-', 'Carbs are already high, so skip extra starch']);
+  if (got.fib < 4 && ['b', 'm'].includes(g.type) && F.length < 3) F.push(['v', 'Add veg or fruit for fibre']);
+  if (rem.kcal < -150) F.unshift(['f-', `${Math.round(-rem.kcal)} kcal over this meal. Go lighter at the next one`]);
+  if (!F.length) F.push(['ok', 'Balanced: this meal is on target']);
+  return { list: F, why, empty: false };
+}
+function mealSuggestions(g, n = 4) {
+  const keys = g.foci.list.map(x => x[0]).filter(x => ['p', 'c', 'f', 'v'].includes(x)); if (!keys.length) { if (g.rem.kcal < 60) return []; keys.push('v'); }
+  const have = new Set(g.items.map(e => e.n)); const used = new Set(); const out = [];
+  const seed = [...(TODAY() + g.meal)].reduce((a, ch) => a * 31 + ch.charCodeAt(0) | 0, 3);
+  const cap = g.got.kcal ? Math.max(g.rem.kcal + 120, 160) : Math.max(g.tgt.kcal * .75, 160);
+  const quota = keys.length === 1 ? [n] : keys.length === 2 ? [2, 2] : [2, 1, 1];
+  keys.slice(0, 3).forEach((key, ki) => {
+    const pool = coachPool(g.type, key).map(foodByName).filter(Boolean).filter((f, i, a) => a.indexOf(f) === i && !have.has(f.n) && !used.has(f.n));
+    const rows = pool.map(f => { const m = f.sg / 100; return { f, key, k: f.kcal * m, p: f.p * m, c: f.c * m, fat: f.f * m, fib: f.fib * m }; })
+      .filter(x => x.k <= cap || key === 'v')
+      .filter(x => key !== 'p' || x.p >= 7).filter(x => key !== 'c' || x.c >= 12).filter(x => key !== 'f' || x.fat >= 5);
+    const score = x => key === 'p' ? x.p / Math.max(x.k, 40) : key === 'c' ? x.c / Math.max(x.k, 40) - (g.type === 'pre' ? x.fib * .02 + x.fat * .01 : 0) : key === 'f' ? x.fat / Math.max(x.k, 40) : x.fib / Math.max(x.k, 20) + 1 / Math.max(x.k, 20);
+    rows.sort((a, b) => score(b) - score(a));
+    const top = rows.slice(0, Math.max(quota[ki] + 3, 5)); const off = Math.abs(seed + ki) % Math.max(1, top.length);
+    const rot = top.slice(off).concat(top.slice(0, off));
+    rot.slice(0, quota[ki]).forEach(x => { used.add(x.f.n); out.push(x); });
+  });
+  return out.slice(0, n);
+}
+function coachMacroBar(lbl, got, tgt, col) {
+  const r = got / Math.max(1, tgt); const over = r > 1.15;
+  return `<div class="cbar"><div class="xs" style="color:${col};font-weight:800">${lbl}</div><div class="sm"><b>${Math.round(got)}</b><span class="dim xs"> / ${Math.round(tgt)} g</span></div><div class="bar thin"><i style="width:${Math.min(100, r * 100)}%;background:${over ? 'var(--warn)' : col}"></i></div></div>`;
+}
+function mealCoachCard(k = TODAY()) {
+  const G = mealGroups(k); if (!G.length) return '';
+  const nowM = new Date().getHours() * 60 + new Date().getMinutes();
+  let sel = G.find(g => g.meal === UI.coachTab);
+  if (!sel) sel = G.find(g => g.items.length && g.foci.list[0][0] !== 'ok' && g.t >= nowM - 150 && g.t <= nowM + 30) || G.find(g => !g.done && !g.items.length && g.t >= nowM - 60) || G.find(g => g.t >= nowM) || G[G.length - 1];
+  const g = sel; const S2 = mealSuggestions(g); const I = scaledIdea(g.first, k);
+  const tabs = G.map(x => { const st = x.items.length ? (x.foci.list[0][0] === 'ok' ? '✓' : '•') : ''; return `<button class="ctab ${x === g ? 'on' : ''}" data-act="coachTab" data-v="${x.meal}"><span class="xs">${fmtHM(x.t)}</span><b>${x.icon} ${x.meal === 'Training' ? (x.role === 'pre' ? 'Pre' : 'Post') : x.meal}</b>${st ? `<i class="${st === '✓' ? 'ok' : ''}">${st}</i>` : ''}</button>`; }).join('');
+  const foci = g.foci.list.map(([key, txt]) => { const [col, arrow] = FOCUS_UI[key]; return `<span class="focus" style="--c:${col}"><b>${arrow}</b>${esc(txt)}</span>`; }).join('');
+  const tagName = { p: 'Protein', c: 'Carbs', f: 'Healthy fat', v: 'Fibre' };
+  const sugg = S2.length ? `<div class="eyebrow mt" style="margin-top:14px">${g.items.length ? 'Great to add to what you are eating' : 'Great foods for this meal'}</div>
+    <div class="flist mt" style="max-height:none;margin-top:8px">${S2.map(x => `<button class="frow" data-act="coachAdd" data-id="${x.f.id}" data-meal="${g.meal}"><div class="grow" style="min-width:0"><div class="fname">${esc(x.f.n)}</div><div class="fmeta"><span class="ftag" style="--c:${FOCUS_UI[x.key][0]}">${tagName[x.key]}</span><span class="dim">${esc(x.f.sl)} · ${Math.round(x.k)} kcal</span></div><div class="fmac"><b style="color:var(--pro)">${rnd(x.p, 0)} g P</b><b style="color:var(--carb)">${rnd(x.c, 0)} g C</b><b style="color:var(--fat)">${rnd(x.fat, 0)} g F</b></div></div><span class="addp">+</span></button>`).join('')}</div>` : '';
+  const logged = g.items.length ? `<div class="xs dim mt" style="margin-top:10px">Logged: ${g.items.slice(0, 4).map(e => esc(e.n.split(' (')[0])).join(' · ')}${g.items.length > 4 ? ` +${g.items.length - 4} more` : ''}</div>` : '';
+  return `<div class="card coach"><div class="ch"><h3 class="d" style="margin:0">Meal coach</h3><span class="xs dim">${g.got.kcal ? `${Math.max(0, Math.round(g.rem.kcal))} kcal left in ${g.meal.toLowerCase()}` : `${Math.round(g.tgt.kcal)} kcal target`}</span></div>
+    <div class="ctabs scrollx">${tabs}</div>
+    <div class="cbars">${coachMacroBar('Protein', g.got.p, g.tgt.p, 'var(--pro)')}${coachMacroBar('Carbs', g.got.c, g.tgt.c, 'var(--carb)')}${coachMacroBar('Fat', g.got.f, g.tgt.f, 'var(--fat)')}</div>
+    <div class="eyebrow" style="margin-top:14px">${g.foci.empty ? 'What to focus on' : 'What this meal needs'}</div>
+    <div class="foci">${foci}</div>
+    <div class="xs muted" style="margin-top:8px;line-height:1.45">${g.foci.why}</div>
+    ${logged}${sugg}
+    <div class="row mt" style="gap:8px;margin-top:12px">${I ? `<button class="btn ghost sm" style="flex:1" data-act="ideaSheet" data-k="${k}" data-id="${g.first.id}">💡 Full meal idea</button>` : ''}<button class="btn sm" style="flex:1" data-act="logOwn" data-meal="${g.meal}">${ic('plus')}Log ${g.meal === 'Training' ? 'food' : g.meal.toLowerCase()}</button></div></div>`;
+}
+ACT.coachTab = el => { UI.coachTab = el.dataset.v; const c = $('.card.coach'); if (c) c.outerHTML = mealCoachCard(); else render(); };
+ACT.coachAdd = el => { const f = findFood(el.dataset.id); if (!f) return; UI.meal = el.dataset.meal; UI.coachTab = el.dataset.meal; UI.foodDay = 0; foodModal(f); };
+/* =====================================================================
    TODAY dashboard · PROFILE / onboarding · boot
    ===================================================================== */
 function dailyScore(k = TODAY()) {
@@ -3285,7 +5331,6 @@ VIEWS.today = () => {
   const nx = upcoming[0]; const behindW = Math.round(wT.tgt * paceFrac() - wt.eff);
   const trainName = s && s.disc !== 'rest' ? s.t : l ? l.name : 'Rest day';
   const tipIdx = Math.floor(Date.now() / 864e5); const tipsAll = GOAL_TIPS[G.goal] || GOAL_TIPS.maintain; const tips = [0, 1, 2].map(i => tipsAll[(tipIdx + i * 3) % tipsAll.length]);
-  const gaps = gapFoods(T, t);
   const nextCard = nx ? (() => {
     let act = '', meta = '';
     if (nx.kind === 'meal') { const I = scaledIdea(nx, k); meta = `<div class="macro4"><span style="color:var(--volt)">${Math.round(nx.kcal)} kcal</span><span style="color:var(--pro)">${Math.round(nx.p)} g protein</span><span style="color:var(--carb)">${Math.round(nx.c)} g carbs</span></div>${I ? `<div class="sm mt" style="color:var(--tx2)">Idea: <b style="color:var(--tx)">${esc(I.title)}</b></div>` : ''}`; act = `<button class="btn" data-act="ideaSheet" data-k="${k}" data-id="${nx.id}">Plan & log</button>`; }
@@ -3296,21 +5341,21 @@ VIEWS.today = () => {
     return `<div class="card hl"><div class="ch" style="margin-bottom:6px"><div class="eyebrow" style="color:var(--volt)">Next up · ${mins > 0 ? `in ${mins >= 60 ? Math.floor(mins / 60) + ' h ' : ''}${mins % 60} min` : 'now'}</div><span class="xs dim">${fmtHM(nx.t)}</span></div>
       <div class="nextup"><div style="font-size:34px">${nx.icon}</div><div class="grow" style="min-width:0"><div class="big">${esc(nx.name)}</div>${meta}</div></div>
       <div class="row mt" style="gap:8px">${act}${upcoming[1] ? `<span class="xs dim">then ${fmtHM(upcoming[1].t)} ${upcoming[1].icon} ${esc(upcoming[1].name.split(' ·')[0])}</span>` : ''}</div>
-      ${overdue.length ? `<div class="note warn mt" style="margin-top:10px">Missed earlier: ${overdue.slice(0, 3).map(e => `${e.icon} ${e.kind === 'water' ? U.ml(e.ml) + ' water' : esc(e.name.split(' ·')[0])}`).join(' · ')}. ${overdue.some(e => e.kind === 'water') ? `Catch up gradually (≤${U.ml(750)}/h); your kidneys clear ~0.8–1 L per hour.` : 'Log it if you ate, or just fold it into your next meal.'}</div>` : ''}</div>`;
+      ${overdue.length ? `<div class="note warn mt" style="margin-top:10px">Missed earlier: ${overdue.slice(0, 3).map(e => `${e.icon} ${e.kind === 'water' ? U.ml(e.ml) + ' water' : esc(e.name.split(' ·')[0])}`).join(' · ')}. ${overdue.some(e => e.kind === 'water') ? `Catch up gradually, at most ${U.ml(750)} an hour.` : 'Log it if you ate, or just fold it into your next meal.'}</div>` : ''}</div>`;
   })() : `<div class="card hl"><div class="eyebrow" style="color:var(--volt)">Day complete</div><h2 class="d" style="margin:6px 0">Everything ticked off ✓</h2><div class="sm muted">Wind down, get to bed on time, and do it again tomorrow.</div></div>`;
   return `${installHint()}<div class="pageh"><div><div class="eyebrow">${now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</div><h1 class="d">${greet}${p.name ? ', ' + esc(p.name.split(' ')[0]) : ''}</h1></div>
     <div class="row" style="gap:6px"><a class="chip v" href="#fuel" data-act="tab" data-k="fuelTab" data-v="setup">${gName} · day ${G.days}</a>${G.change != null && G.days > 6 ? `<span class="chip ${(G.goal === 'cut' ? G.change < 0 : G.goal === 'bulk' ? G.change > 0 : Math.abs(G.change) < 1) ? 'good' : 'warn'}">${G.change > 0 ? '+' : ''}${U.wv(G.change, 1)} ${U.wu()} trend</span>` : ''}${streak ? `<span class="chip">🔥 ${streak}</span>` : ''}</div></div>
   <div class="card hero hl"><div class="stripe"></div><div class="eyebrow">Today's mission · ${G.goal === 'cut' ? `${Math.round(Math.abs(T.delta))} kcal deficit` : G.goal === 'bulk' ? `${Math.round(T.delta)} kcal surplus` : 'maintenance'}</div>
-    <div class="mission mt" style="margin-top:10px">
-      <div><div class="xs dim">${kLeft >= 0 ? 'EAT' : 'OVER BY'}</div><div class="num" style="font-size:28px;color:${kLeft >= 0 ? 'var(--volt)' : 'var(--bad)'}">${Math.abs(kLeft)}</div><div class="xs muted">kcal of ${Math.round(T.kcal)}</div>${hbar(t.kcal / T.kcal, 'var(--volt)', 'thin')}</div>
-      <div><div class="xs dim">PROTEIN</div><div class="num" style="font-size:28px;color:var(--pro)">${pLeft}<small style="font-size:14px"> g</small></div><div class="xs muted">left of ${Math.round(T.prot)} g</div>${hbar(t.p / T.prot, 'var(--pro)', 'thin')}</div>
-      <div><div class="xs dim">DRINK</div><div class="num" style="font-size:28px;color:var(--water)">${U.mlv(wLeft)}<small style="font-size:14px"> ${U.mlu()}</small></div><div class="xs muted">${behindW > 150 ? `${U.ml(behindW)} behind pace` : wLeft ? 'on pace' : 'target hit 🎉'}</div>${hbar(wt.eff / wT.tgt, 'var(--water)', 'thin')}</div>
-      <div><div class="xs dim">TRAIN</div><div class="d" style="font-size:17px;font-weight:900;line-height:1.15;margin:4px 0">${esc(trainName.slice(0, 34))}</div><div class="xs muted">${T.ex.mins ? `${T.ex.mins} min · carbs ${T.cr[0]}–${T.cr[1]} g/kg` : 'recover & walk'}</div></div></div>
-    <div class="row mt" style="gap:8px">${[S.waterCfg.glass, 500, S.waterCfg.bottle].map(ml => `<button class="btn water sm" data-act="addWQuick" data-ml="${ml}">💧 +${U.ml(ml)}</button>`).join('')}<a class="btn ghost sm" href="#fuel">🍽 Log food</a></div></div>
+    <div class="rings3">
+      <div>${ring(clamp(t.kcal / T.kcal, 0, 1), { size: 84, w: 8, color: kLeft >= 0 ? 'var(--volt)' : 'var(--bad)', inner: `<div class="num rn" style="color:${kLeft >= 0 ? 'var(--volt)' : 'var(--bad)'}">${Math.abs(kLeft)}</div>` })}<div class="rl">${kLeft >= 0 ? 'kcal left' : 'kcal over'}</div><div class="xs dim">of ${Math.round(T.kcal)}</div></div>
+      <div>${ring(clamp(t.p / T.prot, 0, 1), { size: 84, w: 8, color: 'var(--pro)', inner: `<div class="num rn" style="color:var(--pro)">${pLeft}<small>g</small></div>` })}<div class="rl">protein left</div><div class="xs dim">of ${Math.round(T.prot)} g</div></div>
+      <div>${ring(clamp(wt.eff / wT.tgt, 0, 1), { size: 84, w: 8, color: 'var(--water)', inner: `<div class="num rn" style="color:var(--water)">${U.mlv(wLeft)}<small>${U.mlu()}</small></div>` })}<div class="rl">to drink</div><div class="xs dim">${behindW > 150 ? `${U.ml(behindW)} behind` : wLeft ? 'on pace' : 'done 🎉'}</div></div>
+    </div>
+    <div class="trainstrip"><span>${T.ex.mins ? '🏋️' : '🧘'}</span><div class="grow" style="min-width:0"><b class="ell" style="display:block">${esc(trainName)}</b><span class="xs dim">${T.ex.mins ? `${T.ex.mins} min · carbs ${T.cr[0]}–${T.cr[1]} g/kg today` : 'Recovery day: walk, stretch, hit your protein'}</span></div><div class="macmini"><span style="color:var(--carb)">C ${Math.round(T.carb)}</span><span style="color:var(--fat)">F ${Math.round(T.fat)}</span></div></div>
+    <div class="qrow">${[S.waterCfg.glass, 500, S.waterCfg.bottle].map(ml => `<button class="qbtn w" data-act="addWQuick" data-ml="${ml}"><b>💧</b>+${U.ml(ml)}</button>`).join('')}<a class="qbtn" href="#fuel"><b>🍽</b>Log food</a></div></div>
+  <div class="mt">${mealCoachCard(k)}</div>
   <div class="grid g2 mt">
     <div class="col">${nextCard}
-      ${gaps.length ? `<div class="card"><div class="ch"><h3 class="d">Close the gap</h3><span class="xs dim">${kLeft > 0 ? kLeft + ' kcal' : '0 kcal'} · ${pLeft} g P left</span></div><div class="xs muted mb">${pLeft * 4 / Math.max(kLeft, 50) > .35 ? 'Protein is the priority with the calories you have left. These are the most protein-dense options:' : G.goal === 'bulk' ? 'Easy calories to hit your surplus:' : 'Foods that fit what you have left:'}</div>
-        <div class="flist" style="max-height:none">${gaps.map(x => `<button class="frow" data-act="pickFood" data-id="${x.f.id}"><div class="grow" style="min-width:0"><div class="ell" style="font-weight:700">${esc(x.f.n)}</div><div class="xs dim">${esc(x.f.sl)}</div></div><div class="xs" style="text-align:right;flex:none;white-space:nowrap"><b style="color:var(--pro)">${Math.round(x.p)} g P</b><div class="dim">${x.k} kcal</div></div><span style="color:var(--volt);font-size:22px;font-weight:800;margin-left:6px">+</span></button>`).join('')}</div></div>` : ''}
       <div class="card"><div class="ch"><h3 class="d">${gName} coach</h3><span class="xs dim">new tips daily</span></div><div class="col" style="gap:8px">${tips.map(([a, b]) => `<div class="tipcard"><b>${a}.</b> ${b}</div>`).join('')}</div></div>
     </div>
     <div class="card"><div class="ch"><h3 class="d">Your day</h3><div class="row" style="gap:6px"><a class="xs" href="#fuel" data-act="tab" data-k="fuelTab" data-v="timing">Edit times →</a></div></div>${timeline(k, { compact: true })}</div>
